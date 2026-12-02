@@ -23,6 +23,7 @@
   descent-override: 20%;
   line-gap-override: 0%;
 }
+
 @font-face {
   font-family: "Playfair Display";
   font-style: italic;
@@ -179,19 +180,15 @@
    = same x-position as pagy's frame (e.g. 344 for the default 320px
    panel in a 1728-wide viewport). */
 .pb-shell[data-panel="open"] .pb-shell-body {
-  padding-left: calc(
-    var(--pb-panel-inset) + var(--pb-panel-width-small) + 8px
-  );
+  padding-left: calc(var(--pb-panel-inset) + var(--pb-panel-width-small) + 8px);
 }
+
 .pb-shell[data-panel="open"]:has(.pb-leftpanel.-medium) .pb-shell-body {
-  padding-left: calc(
-    var(--pb-panel-inset) + var(--pb-panel-width-medium) + 8px
-  );
+  padding-left: calc(var(--pb-panel-inset) + var(--pb-panel-width-medium) + 8px);
 }
+
 .pb-shell[data-panel="open"]:has(.pb-leftpanel.-large) .pb-shell-body {
-  padding-left: calc(
-    var(--pb-panel-inset) + var(--pb-panel-width-large) + 8px
-  );
+  padding-left: calc(var(--pb-panel-inset) + var(--pb-panel-width-large) + 8px);
 }
 
 /* ─────────────────────────────────────── Top bar */
@@ -210,12 +207,15 @@
   align-items: center;
   gap: 2px;
 }
+
 .pb-topbar-group:nth-child(1) {
   justify-self: start;
 }
+
 .pb-topbar-group:nth-child(2) {
   justify-self: center;
 }
+
 .pb-topbar-group:nth-child(3) {
   justify-self: end;
 }
@@ -238,21 +238,26 @@
   padding: 0;
   font: inherit;
 }
+
 .pb-topbar .pb-icon-button:hover {
   background: var(--pb-hover);
 }
+
 /* Disabled undo/redo (nothing on that side of the history stack): dim, no
    hover affordance. */
 .pb-topbar .pb-icon-button:disabled {
   opacity: 0.4;
   cursor: default;
 }
+
 .pb-topbar .pb-icon-button:disabled:hover {
   background: transparent;
 }
+
 .pb-topbar .pb-icon-button[data-active] {
   background: var(--pb-active);
 }
+
 /* Device (desktop/mobile) toggle: a clearer accent fill when active — it
    reflects a persistent mode, so it should read more prominently than the
    momentary-action buttons. Matches `.pb-seg button[data-active]`. */
@@ -273,6 +278,7 @@
   cursor: pointer;
   margin-left: 4px;
 }
+
 .pb-published-pill:hover {
   background: var(--pb-hover-strong);
 }
@@ -297,8 +303,14 @@
   z-index: 2;
   transition: width var(--pb-duration) var(--pb-easing);
 }
-.pb-leftpanel.-medium { width: var(--pb-panel-width-medium); }
-.pb-leftpanel.-large  { width: var(--pb-panel-width-large); }
+
+.pb-leftpanel.-medium {
+  width: var(--pb-panel-width-medium);
+}
+
+.pb-leftpanel.-large {
+  width: var(--pb-panel-width-large);
+}
 
 /* The sheet container inside the panel — what PanelAnimator wraps.
    Matches pagy's `.panel_content` verbatim: each sub-panel declares
@@ -321,8 +333,14 @@
   padding: 24px;
   box-sizing: border-box;
 }
-.pb-panel-content.-medium { --width: var(--pb-panel-width-medium); }
-.pb-panel-content.-large  { --width: var(--pb-panel-width-large); }
+
+.pb-panel-content.-medium {
+  --width: var(--pb-panel-width-medium);
+}
+
+.pb-panel-content.-large {
+  --width: var(--pb-panel-width-large);
+}
 
 .pb-site-picker {
   display: flex;
@@ -338,10 +356,12 @@
   font: inherit;
   color: var(--pb-text);
 }
+
 .pb-site-picker:hover,
 .pb-site-picker[data-open] {
   background: var(--pb-hover);
 }
+
 .pb-site-picker-name {
   font-weight: 600;
   display: flex;
@@ -364,6 +384,7 @@
   border-radius: 14px;
   box-shadow: var(--pb-popover-shadow);
 }
+
 .pb-site-menu-item {
   display: flex;
   align-items: center;
@@ -379,13 +400,16 @@
   font: inherit;
   color: var(--pb-text);
 }
+
 .pb-site-menu-item:hover {
   background: var(--pb-hover);
 }
+
 .pb-site-menu-check {
   flex: none;
   color: var(--pb-text);
 }
+
 .pb-site-menu-new {
   display: flex;
   align-items: center;
@@ -403,14 +427,17 @@
   font-weight: 500;
   color: var(--pb-text);
 }
+
 .pb-site-menu-new:hover {
   background: var(--pb-hover);
 }
+
 .pb-site-menu-divider {
   height: 1px;
   margin: 6px 4px;
   background: var(--pb-border);
 }
+
 /* Debug-only reset — muted so it reads as a utility, not a primary action. */
 .pb-site-menu-reset {
   display: flex;
@@ -427,10 +454,12 @@
   font-size: 13px;
   color: var(--pb-text-soft);
 }
+
 .pb-site-menu-reset:hover {
   background: var(--pb-hover);
   color: var(--pb-text);
 }
+
 .pb-site-picker-plan {
   background: var(--pb-active);
   border-radius: 4px;
@@ -439,6 +468,7 @@
   font-weight: 500;
   color: var(--pb-text-soft);
 }
+
 .pb-site-picker-subdomain {
   font-size: 12px;
   color: var(--pb-text-soft);
@@ -450,6 +480,7 @@
   flex-direction: column;
   gap: 2px;
 }
+
 .pb-nav-item {
   background: transparent;
   border: 0;
@@ -461,9 +492,11 @@
   font-size: 15px;
   cursor: pointer;
 }
+
 .pb-nav-item:hover {
   background: var(--pb-hover);
 }
+
 .pb-nav-item[data-active] {
   font-weight: 600;
 }
@@ -478,15 +511,18 @@
   flex-direction: column;
   gap: 6px;
 }
+
 .pb-progress-card-title {
   font-weight: 600;
   font-size: 14px;
 }
+
 .pb-progress-card-body {
   font-size: 12px;
   color: var(--pb-text-soft);
   line-height: 1.45;
 }
+
 .pb-progress-card-cta {
   margin-top: 8px;
   background: var(--pb-solid-bg);
@@ -513,12 +549,14 @@
   padding: 0;
   margin-bottom: 4px;
 }
+
 .pb-panel-title {
   margin: 0;
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.015em;
 }
+
 /* Small muted help text under a panel control (e.g. Settings → Grading). */
 .pb-panel-note {
   margin: 10px 0 0;
@@ -526,6 +564,7 @@
   line-height: 1.5;
   color: var(--pb-text-soft);
 }
+
 .pb-panel-section-title {
   margin: 16px 0 0;
   font-size: 14px;
@@ -542,10 +581,12 @@
   padding-top: 16px;
   border-top: 1px solid var(--pb-border);
 }
+
 .pb-danger-title {
   margin-top: 0;
   color: var(--pb-danger);
 }
+
 .pb-danger-button {
   display: inline-flex;
   align-items: center;
@@ -561,19 +602,23 @@
   font-weight: 500;
   color: var(--pb-danger);
 }
+
 .pb-danger-button:hover:not(:disabled) {
   background: var(--pb-danger);
   color: #fff;
 }
+
 .pb-danger-button:disabled {
   border-color: var(--pb-border);
   color: var(--pb-text-soft);
   opacity: 0.5;
   cursor: default;
 }
+
 .pb-danger-confirm {
   margin-top: 12px;
 }
+
 .pb-danger-confirm-label {
   display: block;
   margin-bottom: 8px;
@@ -581,10 +626,12 @@
   font-weight: 600;
   color: var(--pb-text);
 }
+
 .pb-danger-confirm-actions {
   display: flex;
   gap: 8px;
 }
+
 .pb-danger-cancel,
 .pb-danger-delete {
   flex: 1;
@@ -595,19 +642,23 @@
   font-size: 13px;
   font-weight: 500;
 }
+
 .pb-danger-cancel {
   background: transparent;
   border: 1px solid var(--pb-border);
   color: var(--pb-text);
 }
+
 .pb-danger-cancel:hover {
   background: var(--pb-hover);
 }
+
 .pb-danger-delete {
   background: var(--pb-danger);
   border: 1px solid var(--pb-danger);
   color: #fff;
 }
+
 .pb-danger-delete:hover {
   filter: brightness(0.92);
 }
@@ -619,6 +670,7 @@
   gap: 12px;
   margin-top: 8px;
 }
+
 .pb-card-link {
   background: var(--pb-surface);
   border: 1px solid var(--pb-border);
@@ -633,10 +685,12 @@
   color: inherit;
   transition: border-color 120ms ease, box-shadow 120ms ease;
 }
+
 .pb-card-link:hover {
   border-color: var(--pb-border-strong);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
+
 .pb-card-link-header {
   display: flex;
   align-items: center;
@@ -646,6 +700,7 @@
   font-weight: 600;
   color: var(--pb-text);
 }
+
 .pb-card-link-preview {
   flex: 1;
   padding: 10px 14px 16px;
@@ -654,10 +709,12 @@
   justify-content: center;
   min-height: 80px;
 }
+
 .pb-card-link-preview--fonts {
   align-items: stretch;
   justify-content: stretch;
 }
+
 /* Utility: a full-width block (e.g. a themed `.site` field-preview shell). */
 .pb-w-full {
   display: block;
@@ -678,11 +735,13 @@
   color: var(--pb-text);
   margin: 18px 0 8px;
 }
+
 .pb-design-options {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
+
 .pb-design-option {
   display: flex;
   padding: 0;
@@ -693,8 +752,15 @@
   overflow: hidden;
   transition: border-color 120ms ease;
 }
-.pb-design-option:hover { border-color: var(--pb-border-strong); }
-.pb-design-option[data-active] { border-color: var(--pb-text); }
+
+.pb-design-option:hover {
+  border-color: var(--pb-border-strong);
+}
+
+.pb-design-option[data-active] {
+  border-color: var(--pb-text);
+}
+
 .pb-design-option-frame {
   display: flex;
   flex: 1;
@@ -714,11 +780,13 @@
   color: var(--pb-text);
   margin: 24px 0 12px;
 }
+
 .pb-themes {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
+
 .pb-theme-tile {
   display: flex;
   align-items: center;
@@ -731,6 +799,7 @@
   overflow: hidden;
   transition: border-color 120ms ease, box-shadow 120ms ease;
 }
+
 /* Dark editor only: presets with a dark background paint a near-black tile
    that would otherwise blend into the near-black panel (separated only by the
    faint default hairline). Strengthen the border so every tile keeps a clear
@@ -738,19 +807,23 @@
 :root[data-pb-theme="dark"] .pb-theme-tile {
   border-color: var(--pb-border-strong);
 }
+
 .pb-theme-tile:hover {
   border-color: var(--pb-border-strong);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
+
 .pb-theme-aa {
   flex-shrink: 0;
   font-size: 26px;
   line-height: 1;
 }
+
 .pb-theme-btn {
   transform: scale(0.82);
   transform-origin: center;
 }
+
 /* ─────────────────────────────────────── Palettes
    Framed box that hosts a <PaletteCluster> (Colors tile + Palettes grid). */
 .pb-palette {
@@ -762,6 +835,7 @@
   box-shadow: inset 0 0 0 1px var(--pb-border);
   box-sizing: border-box;
 }
+
 .pb-palette.-large {
   padding: 14px;
 }
@@ -775,14 +849,16 @@
   display: inline-flex;
   flex-shrink: 0;
 }
-.pb-palette-cluster > span {
+
+.pb-palette-cluster>span {
   width: var(--swatch-size, 24px);
   height: var(--swatch-size, 24px);
   border-radius: 50%;
   margin-left: calc(var(--swatch-size, 24px) * -0.42);
   border: 2px solid var(--cluster-ring, var(--pb-surface));
 }
-.pb-palette-cluster > span:first-child {
+
+.pb-palette-cluster>span:first-child {
   margin-left: 0;
 }
 
@@ -794,6 +870,7 @@
   width: 100%;
   min-width: 0;
 }
+
 .pb-font-pair-heading,
 .pb-font-pair-base {
   display: block;
@@ -802,9 +879,11 @@
   white-space: nowrap;
   line-height: 1.2;
 }
+
 .pb-font-pair-heading {
   color: var(--pb-text);
 }
+
 .pb-font-pair-base {
   color: var(--pb-text-soft);
 }
@@ -815,15 +894,18 @@
   grid-template-columns: repeat(6, 1fr);
   gap: 8px;
 }
+
 .pb-color-field {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
+
 .pb-color-field-label {
   font-size: 12px;
   color: var(--pb-text-soft);
 }
+
 .pb-color-field-input {
   display: flex;
   align-items: center;
@@ -833,6 +915,7 @@
   border-radius: 8px;
   padding: 4px;
 }
+
 .pb-color-field-hex {
   flex: 1;
   border: 0;
@@ -851,12 +934,11 @@
    size) so it stays valid inside `background-image`; the tile size is applied
    separately via `background-size`. */
 :root {
-  --pb-cp-checker: repeating-conic-gradient(
-    rgba(0, 0, 0, 0.16) 0 25%,
-    transparent 0 50%
-  );
+  --pb-cp-checker: repeating-conic-gradient(rgba(0, 0, 0, 0.16) 0 25%,
+      transparent 0 50%);
   --pb-cp-checker-size: 14px 14px;
 }
+
 .pb-cp-checker {
   background-color: #fff;
   background-image: var(--pb-cp-checker);
@@ -876,10 +958,12 @@
   background-image: var(--pb-cp-checker);
   background-size: var(--pb-cp-checker-size);
 }
+
 .pb-cp-trigger:focus-visible {
   outline: 2px solid var(--pb-accent);
   outline-offset: 1px;
 }
+
 .pb-cp-trigger-fill {
   display: block;
   width: 100%;
@@ -912,18 +996,22 @@
   touch-action: none;
   outline: none;
 }
+
 .pb-cp-area:focus-visible {
   box-shadow: 0 0 0 2px var(--pb-accent);
 }
+
 .pb-cp-area-sat,
 .pb-cp-area-val {
   position: absolute;
   inset: 0;
   border-radius: 8px;
 }
+
 .pb-cp-area-sat {
   background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0));
 }
+
 .pb-cp-area-val {
   background: linear-gradient(to top, #000, rgba(0, 0, 0, 0));
 }
@@ -946,6 +1034,7 @@
   align-items: center;
   gap: 10px;
 }
+
 .pb-cp-eyedropper {
   flex: none;
   display: inline-flex;
@@ -959,9 +1048,11 @@
   color: var(--pb-text);
   cursor: pointer;
 }
+
 .pb-cp-eyedropper:hover {
   background: var(--pb-hover);
 }
+
 .pb-cp-preview {
   flex: none;
   width: 30px;
@@ -972,6 +1063,7 @@
     var(--pb-cp-checker);
   background-size: auto, var(--pb-cp-checker-size);
 }
+
 .pb-cp-sliders {
   flex: 1;
   display: flex;
@@ -989,21 +1081,22 @@
   outline: none;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
 }
+
 .pb-cp-slider:focus-visible {
   box-shadow:
     inset 0 0 0 1px rgba(0, 0, 0, 0.1),
     0 0 0 2px var(--pb-accent);
 }
+
 /* Alpha track: the current colour fading to transparent, over the checker. */
 .pb-cp-alpha {
-  background-image: linear-gradient(
-      to right,
+  background-image: linear-gradient(to right,
       rgba(0, 0, 0, 0) 0%,
-      var(--pb-cp-fill) 100%
-    ),
+      var(--pb-cp-fill) 100%),
     var(--pb-cp-checker);
   background-size: auto, var(--pb-cp-checker-size);
 }
+
 .pb-cp-slider .pb-cp-thumb {
   width: 16px;
   height: 16px;
@@ -1014,12 +1107,14 @@
   align-items: flex-end;
   gap: 8px;
 }
+
 .pb-cp-channels {
   display: flex;
   gap: 6px;
   flex: 1;
   min-width: 0;
 }
+
 .pb-cp-field {
   display: flex;
   flex-direction: column;
@@ -1028,9 +1123,11 @@
   flex: 1;
   min-width: 0;
 }
+
 .pb-cp-field-hex {
   flex: 1;
 }
+
 .pb-cp-input {
   width: 100%;
   box-sizing: border-box;
@@ -1044,19 +1141,23 @@
   color: var(--pb-text);
   outline: none;
 }
+
 .pb-cp-field-hex .pb-cp-input {
   text-align: left;
   padding-left: 8px;
 }
+
 .pb-cp-input:focus {
   border-color: var(--pb-accent);
 }
+
 .pb-cp-field-label {
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--pb-text-very-soft);
 }
+
 .pb-cp-format {
   flex: none;
   width: 28px;
@@ -1071,6 +1172,7 @@
   font-size: 13px;
   cursor: pointer;
 }
+
 .pb-cp-format:hover {
   background: var(--pb-hover);
   color: var(--pb-text);
@@ -1083,6 +1185,7 @@
   padding-top: 10px;
   border-top: 1px solid var(--pb-border);
 }
+
 .pb-cp-swatch {
   width: 20px;
   height: 20px;
@@ -1092,6 +1195,7 @@
   cursor: pointer;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
 }
+
 .pb-cp-swatch[data-active] {
   outline: 2px solid var(--pb-accent);
   outline-offset: 2px;
@@ -1108,6 +1212,7 @@
   border: 1px solid var(--pb-border);
   border-radius: 8px;
 }
+
 .pb-cp-seg-btn {
   flex: 1;
   padding: 5px 8px;
@@ -1120,9 +1225,11 @@
   font-weight: 500;
   cursor: pointer;
 }
+
 .pb-cp-seg-btn:hover {
   color: var(--pb-text);
 }
+
 .pb-cp-seg-btn[data-active] {
   background: var(--pb-surface-raised);
   color: var(--pb-text);
@@ -1135,6 +1242,7 @@
   align-items: center;
   gap: 8px;
 }
+
 .pb-cp-grad-bar {
   position: relative;
   flex: 1;
@@ -1144,12 +1252,14 @@
   touch-action: none;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
 }
+
 .pb-cp-grad-bar-fill {
   position: absolute;
   inset: 0;
   border-radius: 7px;
   pointer-events: none;
 }
+
 .pb-cp-grad-stop {
   position: absolute;
   top: 50%;
@@ -1164,17 +1274,20 @@
   transform: translate(-50%, -50%);
   cursor: grab;
 }
+
 .pb-cp-grad-stop[data-active] {
   width: 18px;
   height: 18px;
   border-color: var(--pb-accent);
   z-index: 1;
 }
+
 .pb-cp-grad-bar-btns {
   display: flex;
   flex: none;
   gap: 2px;
 }
+
 .pb-cp-icon-btn {
   width: 26px;
   height: 26px;
@@ -1189,9 +1302,11 @@
   line-height: 1;
   cursor: pointer;
 }
+
 .pb-cp-icon-btn:hover {
   background: var(--pb-hover);
 }
+
 .pb-cp-icon-btn:disabled {
   opacity: 0.4;
   cursor: default;
@@ -1203,6 +1318,7 @@
   align-items: center;
   gap: 8px;
 }
+
 .pb-cp-grad-controls .pb-cp-seg {
   flex: 1;
 }
@@ -1213,6 +1329,7 @@
   gap: 6px;
   flex: none;
 }
+
 .pb-cp-dial {
   position: relative;
   width: 30px;
@@ -1224,13 +1341,16 @@
   cursor: grab;
   outline: none;
 }
+
 .pb-cp-dial:focus-visible {
   border-color: var(--pb-accent);
 }
+
 .pb-cp-dial-knob {
   position: absolute;
   inset: 0;
 }
+
 .pb-cp-dial-knob::after {
   content: "";
   position: absolute;
@@ -1242,6 +1362,7 @@
   border-radius: 50%;
   background: var(--pb-accent);
 }
+
 .pb-cp-angle-field,
 .pb-cp-pos-field {
   width: 44px;
@@ -1260,6 +1381,7 @@
   border-radius: 7px;
   background: var(--pb-bg);
 }
+
 .pb-cp-posdot {
   border: 0;
   padding: 0;
@@ -1267,9 +1389,11 @@
   background: var(--pb-border-strong);
   cursor: pointer;
 }
+
 .pb-cp-posdot:hover {
   background: var(--pb-text-very-soft);
 }
+
 .pb-cp-posdot[data-active] {
   background: var(--pb-accent);
 }
@@ -1280,6 +1404,7 @@
   flex-direction: column;
   gap: 4px;
 }
+
 .pb-cp-code-input {
   width: 100%;
   box-sizing: border-box;
@@ -1294,9 +1419,11 @@
   line-height: 1.4;
   outline: none;
 }
+
 .pb-cp-code-input:focus {
   border-color: var(--pb-accent);
 }
+
 .pb-cp-code-input[data-invalid] {
   border-color: var(--pb-danger);
 }
@@ -1309,6 +1436,7 @@
   padding-top: 10px;
   border-top: 1px solid var(--pb-border);
 }
+
 .pb-cp-preset {
   width: 30px;
   height: 22px;
@@ -1318,6 +1446,7 @@
   cursor: pointer;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
 }
+
 .pb-cp-preset:hover {
   outline: 2px solid var(--pb-accent);
   outline-offset: 1px;
@@ -1331,10 +1460,12 @@
   flex: 1;
   min-width: 0;
 }
+
 .pb-field-label {
   font-size: 12px;
   color: var(--pb-text-soft);
 }
+
 .pb-select {
   appearance: none;
   width: 100%;
@@ -1356,11 +1487,13 @@
   background-size: 4px 4px;
   background-repeat: no-repeat;
 }
+
 .pb-font-heading-row {
   display: flex;
   gap: 12px;
   align-items: flex-end;
 }
+
 .pb-field-hint {
   font-size: 12px;
   color: var(--pb-text-soft);
@@ -1381,6 +1514,7 @@
   box-shadow: var(--pb-popover-shadow);
   font-family: var(--pb-font);
 }
+
 .pb-var-menu-item {
   display: flex;
   flex-direction: column;
@@ -1395,15 +1529,18 @@
   text-align: left;
   font: inherit;
 }
+
 .pb-var-menu-item[data-active] {
   background: var(--pb-hover);
 }
+
 .pb-var-menu-name {
   font-size: 13px;
   font-weight: 500;
   color: var(--pb-text);
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
 }
+
 .pb-var-menu-label {
   font-size: 11px;
   color: var(--pb-text-soft);
@@ -1422,6 +1559,7 @@
   font-family: var(--pb-font);
   font-size: 14px;
 }
+
 .pb-block-picker-search {
   display: flex;
   align-items: center;
@@ -1430,6 +1568,7 @@
   border-bottom: 1px solid var(--pb-border);
   color: var(--pb-text-soft);
 }
+
 .pb-block-picker-search input {
   flex: 1;
   border: 0;
@@ -1439,27 +1578,32 @@
   color: var(--pb-text);
   min-width: 0;
 }
+
 .pb-block-picker-body {
   overflow-y: auto;
   padding: 6px;
 }
+
 .pb-block-picker-empty {
   padding: 16px;
   text-align: center;
   color: var(--pb-text-soft);
   font-size: 13px;
 }
+
 .pb-block-picker-group {
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: 2px;
   row-gap: 2px;
 }
-.pb-block-picker-group + .pb-block-picker-group {
+
+.pb-block-picker-group+.pb-block-picker-group {
   margin-top: 8px;
   padding-top: 8px;
   border-top: 1px solid var(--pb-border);
 }
+
 .pb-block-picker-group-label {
   grid-column: 1 / -1;
   padding: 4px 8px;
@@ -1469,6 +1613,7 @@
   text-transform: uppercase;
   color: var(--pb-text-soft);
 }
+
 .pb-block-picker-item {
   display: flex;
   align-items: center;
@@ -1485,16 +1630,20 @@
   text-align: left;
   white-space: nowrap;
 }
+
 .pb-block-picker-item:hover {
   background: var(--pb-hover);
 }
+
 /* Draggable items (shuffle inflate) signal grab; click-to-insert still works. */
 .pb-block-picker-item[data-shuffle-inflatable] {
   cursor: grab;
 }
+
 .pb-block-picker-item[data-shuffle-inflatable]:active {
   cursor: grabbing;
 }
+
 .pb-block-picker-item svg {
   color: var(--pb-text-soft);
   flex-shrink: 0;
@@ -1519,17 +1668,21 @@
   outline: none;
   text-align: left;
 }
+
 .pb-custom-select:hover {
   border-color: var(--pb-border-strong);
 }
+
 .pb-custom-select[data-state="open"] {
   border-color: var(--pb-accent);
 }
+
 .pb-custom-select-indicator {
   color: var(--pb-text-soft);
   display: inline-flex;
   flex-shrink: 0;
 }
+
 .pb-custom-select-content {
   z-index: 200;
   min-width: var(--radix-select-trigger-width);
@@ -1542,9 +1695,11 @@
   font: inherit;
   font-size: 14px;
 }
+
 .pb-custom-select-viewport {
   padding: 0;
 }
+
 .pb-custom-select-option {
   position: relative;
   display: flex;
@@ -1556,21 +1711,26 @@
   color: var(--pb-text);
   user-select: none;
 }
+
 .pb-custom-select-option[data-highlighted] {
   background: var(--pb-hover);
 }
+
 .pb-custom-select-option[data-state="checked"] {
   font-weight: 600;
 }
+
 .pb-custom-select-check {
   position: absolute;
   right: 8px;
   display: inline-flex;
   color: var(--pb-accent-dark);
 }
-.pb-custom-select-group + .pb-custom-select-group {
+
+.pb-custom-select-group+.pb-custom-select-group {
   margin-top: 4px;
 }
+
 .pb-custom-select-label {
   font-size: 11px;
   font-weight: 600;
@@ -1579,6 +1739,7 @@
   color: var(--pb-text-soft);
   padding: 8px 10px 4px;
 }
+
 .pb-custom-select-scroll {
   display: flex;
   align-items: center;
@@ -1595,9 +1756,11 @@
   grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   gap: 8px;
 }
+
 .pb-options-grid--wide {
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
 }
+
 .pb-options-item {
   background: var(--pb-surface);
   border: 1px solid var(--pb-border);
@@ -1612,9 +1775,11 @@
   min-height: 56px;
   transition: border-color 120ms ease, box-shadow 120ms ease;
 }
+
 .pb-options-item:hover {
   border-color: var(--pb-border-strong);
 }
+
 .pb-options-item[data-active] {
   border-color: var(--pb-accent);
   box-shadow: 0 0 0 1px var(--pb-accent);
@@ -1626,16 +1791,19 @@
   flex-direction: column;
   gap: 12px;
 }
+
 .pb-sheet-placeholder h3 {
   margin: 0;
   font-size: 18px;
   font-weight: 600;
 }
+
 .pb-sheet-placeholder-body {
   color: var(--pb-text-soft);
   font-size: 13px;
   margin: 0;
 }
+
 .pb-sheet-back {
   align-self: flex-start;
   background: transparent;
@@ -1728,6 +1896,7 @@
   gap: 8px;
   z-index: 40;
 }
+
 .pb-made-in {
   display: inline-flex;
   align-items: center;
@@ -1739,15 +1908,18 @@
   font-size: 12px;
   font-weight: 500;
 }
+
 .pb-made-in b {
   font-weight: 600;
 }
+
 .pb-made-in-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: radial-gradient(#aaa, #fff);
 }
+
 .pb-chat-bubble {
   width: 38px;
   height: 38px;
@@ -1784,6 +1956,7 @@
   container-type: inline-size;
   container-name: viewport;
 }
+
 /* Thumbnails always render the desktop layout: opt the off-screen snapshot
    host out of the viewport container so its width never trips the collapse. */
 .pb-snapshot-stage.pb-canvas.site {
@@ -1809,6 +1982,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -1825,6 +1999,7 @@
   align-items: stretch;
   padding: 16px 0;
 }
+
 .pb-preview.-mobile .pb-site {
   width: 430px;
   max-width: 430px;
@@ -1833,6 +2008,7 @@
   box-shadow: var(--pb-panel-shadow);
   overflow: hidden;
 }
+
 .pb-preview.-mobile .pb-canvas {
   border-radius: var(--pb-frame-radius);
 }
@@ -1861,6 +2037,7 @@
   font-size: 12px;
   color: var(--pb-text-soft);
 }
+
 .pb-trans-apply {
   width: 100%;
   margin: 8px 0 14px;
@@ -1873,10 +2050,20 @@
   font-weight: 500;
   cursor: pointer;
 }
-.pb-trans-apply:hover { background: var(--pb-bg); }
-.pb-trans-apply:disabled { opacity: 0.5; cursor: default; }
 
-.pb-trans-group { margin-bottom: 16px; }
+.pb-trans-apply:hover {
+  background: var(--pb-bg);
+}
+
+.pb-trans-apply:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pb-trans-group {
+  margin-bottom: 16px;
+}
+
 .pb-trans-group-title {
   margin: 0 0 8px;
   font-size: 11px;
@@ -1885,6 +2072,7 @@
   letter-spacing: 0.04em;
   color: var(--pb-text-soft);
 }
+
 .pb-trans-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1903,6 +2091,7 @@
   cursor: pointer;
   color: var(--pb-text-soft);
 }
+
 .pb-trans-card-thumb {
   position: relative;
   display: block;
@@ -1914,18 +2103,30 @@
   background: var(--pb-bg);
   transition: border-color var(--pb-duration-short) var(--pb-easing);
 }
-.pb-trans-card:hover .pb-trans-card-thumb { border-color: var(--pb-border); }
+
+.pb-trans-card:hover .pb-trans-card-thumb {
+  border-color: var(--pb-border);
+}
+
 .pb-trans-card[data-selected] .pb-trans-card-thumb {
   border-color: var(--pb-accent, #6366f1);
 }
-.pb-trans-card[data-stub] .pb-trans-card-thumb { opacity: 0.7; }
+
+.pb-trans-card[data-stub] .pb-trans-card-thumb {
+  opacity: 0.7;
+}
+
 .pb-trans-card-name {
   font-size: 11px;
   line-height: 1.2;
   text-align: center;
   color: var(--pb-text);
 }
-.pb-trans-card[data-selected] .pb-trans-card-name { font-weight: 600; }
+
+.pb-trans-card[data-selected] .pb-trans-card-name {
+  font-weight: 600;
+}
+
 .pb-trans-card-caret {
   position: absolute;
   top: 3px;
@@ -1935,7 +2136,10 @@
   opacity: 0;
   text-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
 }
-.pb-trans-card:hover .pb-trans-card-caret { opacity: 0.9; }
+
+.pb-trans-card:hover .pb-trans-card-caret {
+  opacity: 0.9;
+}
 
 /* Thumbnail / preview palette — dark-mode aware (the chrome flips
    `data-pb-theme` on <html>, so these vars re-point and the SVG glyphs +
@@ -1954,6 +2158,7 @@
   --pb-trans-pb1: #fb923c;
   --pb-trans-pb2: #f59e0b;
 }
+
 :root[data-pb-theme="dark"] {
   --pb-trans-frame-bg: #23262e;
   --pb-trans-frame-border: rgba(255, 255, 255, 0.14);
@@ -1967,11 +2172,34 @@
 }
 
 /* SVG thumbnail glyph colors — a flat "slide" motif on the chrome surface. */
-.pb-trans-thumb-svg { display: block; width: 100%; height: 100%; }
-.pb-trans-thumb-frame { fill: var(--pb-trans-frame-bg); stroke: var(--pb-trans-frame-border); stroke-width: 1; }
-.pb-trans-thumb-fill { fill: var(--pb-trans-fill); }
-.pb-trans-thumb-stroke { stroke: var(--pb-trans-line); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.pb-trans-thumb-text { fill: var(--pb-trans-fill); font-size: 16px; text-anchor: middle; }
+.pb-trans-thumb-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pb-trans-thumb-frame {
+  fill: var(--pb-trans-frame-bg);
+  stroke: var(--pb-trans-frame-border);
+  stroke-width: 1;
+}
+
+.pb-trans-thumb-fill {
+  fill: var(--pb-trans-fill);
+}
+
+.pb-trans-thumb-stroke {
+  stroke: var(--pb-trans-line);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pb-trans-thumb-text {
+  fill: var(--pb-trans-fill);
+  font-size: 16px;
+  text-anchor: middle;
+}
 
 /* Animated hover preview — two mini "pages" running the real transition. */
 .pb-trans-preview {
@@ -1981,13 +2209,21 @@
   overflow: hidden;
   background: var(--pb-trans-preview-bg);
 }
+
 .pb-trans-preview-page {
   position: absolute;
   inset: 0;
   display: block;
 }
-.pb-trans-preview-page.-a { background: linear-gradient(135deg, var(--pb-trans-pa1), var(--pb-trans-pa2)); }
-.pb-trans-preview-page.-b { background: linear-gradient(135deg, var(--pb-trans-pb1), var(--pb-trans-pb2)); }
+
+.pb-trans-preview-page.-a {
+  background: linear-gradient(135deg, var(--pb-trans-pa1), var(--pb-trans-pa2));
+}
+
+.pb-trans-preview-page.-b {
+  background: linear-gradient(135deg, var(--pb-trans-pb1), var(--pb-trans-pb2));
+}
+
 /* Faint "slide content" (a heading bar + a body line) so each page reads as a
    real slide — directional and clip transitions then visibly move content, not
    just a flat colour. Clipped along with the page by clip-path effects. */
@@ -1999,8 +2235,19 @@
   border-radius: 3px;
   background: rgba(255, 255, 255, 0.92);
 }
-.pb-trans-preview-page::before { top: 26%; width: 44%; height: 12%; }
-.pb-trans-preview-page::after { top: 46%; width: 64%; height: 8%; background: rgba(255, 255, 255, 0.6); }
+
+.pb-trans-preview-page::before {
+  top: 26%;
+  width: 44%;
+  height: 12%;
+}
+
+.pb-trans-preview-page::after {
+  top: 46%;
+  width: 64%;
+  height: 8%;
+  background: rgba(255, 255, 255, 0.6);
+}
 
 /* Effect-Options flyout (hover) */
 .pb-trans-flyout {
@@ -2012,12 +2259,14 @@
   border-radius: 10px;
   box-shadow: var(--pb-popover-shadow);
 }
+
 .pb-trans-flyout-title {
   padding: 2px 6px 6px;
   font-size: 11px;
   font-weight: 600;
   color: var(--pb-text-soft);
 }
+
 .pb-trans-flyout-option {
   display: flex;
   align-items: center;
@@ -2031,11 +2280,16 @@
   font-size: 12px;
   cursor: pointer;
 }
-.pb-trans-flyout-option:hover { background: var(--pb-bg); }
+
+.pb-trans-flyout-option:hover {
+  background: var(--pb-bg);
+}
+
 .pb-trans-flyout-option[data-selected] {
   background: var(--pb-accent-line, var(--pb-bg));
   font-weight: 600;
 }
+
 .pb-trans-flyout-thumb {
   flex: 0 0 auto;
   width: 40px;
@@ -2069,6 +2323,7 @@
   height: 100%;
   min-height: 0;
 }
+
 .pb-site .pb-canvas {
   height: 100%;
   border-radius: 0;
@@ -2082,6 +2337,7 @@
 .pb-site .pb-canvas-scroll .ProseMirror .pb-embed iframe {
   pointer-events: auto;
 }
+
 .pb-site .pp-link,
 .pb-site .pb-canvas-scroll .ProseMirror a.pp-button {
   cursor: pointer;
@@ -2093,12 +2349,10 @@
    shuffle's own. Scoped under `.pb-canvas-scroll` so these win over
    shuffle.css's bare `.shuffle-wrapper` / `.row` on specificity, not order. */
 .pb-canvas-scroll .shuffle-wrapper {
-  grid-template-columns: var(
-    --pb-grid-tracks,
-    minmax(0, 1fr) repeat(12, minmax(0, var(--shuffle-column-width, 64px)))
-      minmax(0, 1fr)
-  );
+  grid-template-columns: var(--pb-grid-tracks,
+      minmax(0, 1fr) repeat(12, minmax(0, var(--shuffle-column-width, 64px))) minmax(0, 1fr));
 }
+
 .pb-canvas-scroll .row {
   /* Desktop: grid (side-by-side columns). Mobile flips the var to `flex`,
      and the column-direction below stacks the cells. */
@@ -2106,6 +2360,7 @@
   flex-direction: column;
   row-gap: var(--shuffle-row-gap, 1rem);
 }
+
 .pb-canvas-scroll .ProseMirror {
   outline: 0;
   padding: 0;
@@ -2122,6 +2377,7 @@
      which only ever showed once doc-level bars became siblings of the page. */
   row-gap: 0;
 }
+
 .pb-canvas-scroll .ProseMirror h1,
 .pb-canvas-scroll .ProseMirror h2,
 .pb-canvas-scroll .ProseMirror h3,
@@ -2151,6 +2407,7 @@
      touched here. */
   row-gap: 0;
 }
+
 .pb-page:not([data-active]) {
   display: none;
 }
@@ -2166,6 +2423,7 @@
   justify-content: space-between;
   gap: 8px;
 }
+
 .pb-icon-button {
   display: inline-flex;
   align-items: center;
@@ -2178,8 +2436,15 @@
   color: var(--pb-text);
   cursor: pointer;
 }
-.pb-icon-button:hover { background: var(--pb-bg); }
-.pb-icon-button:disabled { opacity: 0.5; cursor: default; }
+
+.pb-icon-button:hover {
+  background: var(--pb-bg);
+}
+
+.pb-icon-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
 
 /* Titlebar trailing controls: the thumbnails/list switch + the add button. */
 .pb-pages-tools {
@@ -2187,6 +2452,7 @@
   align-items: center;
   gap: 8px;
 }
+
 /* Segmented thumbnails ⇄ list view switch. */
 .pb-seg {
   display: inline-flex;
@@ -2195,6 +2461,7 @@
   overflow: hidden;
   background: var(--pb-surface);
 }
+
 .pb-seg button {
   display: inline-flex;
   align-items: center;
@@ -2207,8 +2474,15 @@
   color: var(--pb-text-soft);
   cursor: pointer;
 }
-.pb-seg button + button { border-left: 1px solid var(--pb-border); }
-.pb-seg button:hover { background: var(--pb-bg); }
+
+.pb-seg button+button {
+  border-left: 1px solid var(--pb-border);
+}
+
+.pb-seg button:hover {
+  background: var(--pb-bg);
+}
+
 .pb-seg button[data-active] {
   background: var(--pb-accent-line);
   color: var(--pb-text);
@@ -2221,12 +2495,14 @@
   margin-top: 12px;
   overflow-y: auto;
 }
+
 /* List mode: no thumbnails, tighter rows so more slides fit at once. The
    inter-card gap (8px ⇄ 2px) is animated inline by motion on the container —
    see PagesPanel's `.pb-pages` motion.div — so this is just the resting value. */
 .pb-pages[data-mode="list"] {
   gap: 2px;
 }
+
 /* List rows are short, so the affordances tuned for the tall thumbnail rows
    need to re-center. The transition badge normally tucks *below* the number
    (`top: 100%`), which spills into the row below here; the hover action buttons
@@ -2237,19 +2513,23 @@
 .pb-pages[data-mode="list"] .pb-page-num {
   position: static;
 }
+
 .pb-pages[data-mode="list"] .pb-page-trans-badge {
   top: 50%;
   left: auto;
   right: 10px;
   transform: translateY(-50%);
 }
+
 .pb-pages[data-mode="list"] .pb-page-card:hover .pb-page-trans-badge {
   opacity: 0;
 }
+
 .pb-pages[data-mode="list"] .pb-page-actions {
   top: 50%;
   transform: translateY(-50%);
 }
+
 /* Internal spacing is margins, not flex `gap`: the thumbnail animates its own
    width AND leading margin to 0 when switching to list, so it reclaims every
    pixel and the name lands flush against the number with no snap. Flex `gap`
@@ -2264,11 +2544,19 @@
   user-select: none;
   touch-action: none;
 }
-.pb-page-card:active { cursor: grabbing; }
-.pb-page-card:hover { background: var(--pb-bg); }
+
+.pb-page-card:active {
+  cursor: grabbing;
+}
+
+.pb-page-card:hover {
+  background: var(--pb-bg);
+}
+
 .pb-page-card[data-active] {
   background: var(--pb-accent-line);
 }
+
 /* Selected (incl. active) cards ring the thumb; the active card additionally
    fills the row above. Multi-select reuses the same accent so a range reads
    as one block, à la Google Slides. */
@@ -2277,17 +2565,23 @@
   box-shadow: 0 0 0 2px var(--pb-accent);
   border-color: transparent;
 }
+
 .pb-page-card[data-selected]:not([data-active]) {
   background: var(--pb-accent-line);
 }
+
 /* The in-list card while its lifted clone rides the DragOverlay. */
-.pb-page-card[data-dragging] { opacity: 0.35; }
+.pb-page-card[data-dragging] {
+  opacity: 0.35;
+}
+
 /* The lifted clone in the DragOverlay. */
 .pb-page-card.-overlay {
   cursor: grabbing;
   background: var(--pb-surface);
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
 }
+
 .pb-page-num {
   position: relative;
   width: 18px;
@@ -2298,6 +2592,7 @@
   font-weight: 600;
   color: var(--pb-text-soft);
 }
+
 .pb-page-thumb {
   flex: 0 0 auto;
   width: 176px;
@@ -2315,12 +2610,14 @@
   background: var(--pb-surface);
   overflow: hidden;
 }
+
 .pb-page-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
+
 /* Fallback shown inside an empty thumb until a snapshot generates. The slide
    name now lives beside the thumb (`.pb-page-name`), so this is secondary —
    dimmed and small so it reads in the compact 176px frame. */
@@ -2354,10 +2651,14 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 /* Reserve room on hover so the truncated name doesn't slide under the
    duplicate/delete buttons (left-aligned, so the visible text never shifts —
    it just clips earlier). */
-.pb-page-card:hover .pb-page-name { padding-right: 50px; }
+.pb-page-card:hover .pb-page-name {
+  padding-right: 50px;
+}
+
 .pb-page-name-input {
   flex: 1;
   min-width: 0;
@@ -2372,6 +2673,7 @@
   padding: 2px 6px;
   outline: none;
 }
+
 .pb-page-actions {
   position: absolute;
   top: 9px;
@@ -2379,7 +2681,11 @@
   display: none;
   gap: 4px;
 }
-.pb-page-card:hover .pb-page-actions { display: flex; }
+
+.pb-page-card:hover .pb-page-actions {
+  display: flex;
+}
+
 .pb-page-action {
   display: inline-flex;
   align-items: center;
@@ -2392,9 +2698,20 @@
   color: var(--pb-text-soft);
   cursor: pointer;
 }
-.pb-page-action:hover { color: var(--pb-text); background: var(--pb-bg); }
-.pb-page-action.-danger:hover { color: var(--pb-danger); }
-.pb-page-action:disabled { opacity: 0.4; cursor: default; }
+
+.pb-page-action:hover {
+  color: var(--pb-text);
+  background: var(--pb-bg);
+}
+
+.pb-page-action.-danger:hover {
+  color: var(--pb-danger);
+}
+
+.pb-page-action:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
 
 /* Off-screen page renderer (PageSnapshotFactory). Parked far off-screen at
    the live canvas width so the grid lays out identically, then snapshotted.
@@ -2411,6 +2728,7 @@
   height: auto;
   contain: layout paint;
 }
+
 .pb-snapshot-stage .pb-canvas-scroll {
   height: auto;
   overflow: visible;
@@ -2438,11 +2756,9 @@
      (pagy's section always paints --color-background the same way).
      Background-only opacity: the fill fades via `--pp-bg-opacity` (default 1)
      while content stays opaque; section media fades on `.pp-section-media`. */
-  background-color: color-mix(
-    in srgb,
-    var(--color-background, transparent) calc(var(--pp-bg-opacity, 1) * 100%),
-    transparent
-  );
+  background-color: color-mix(in srgb,
+      var(--color-background, transparent) calc(var(--pp-bg-opacity, 1) * 100%),
+      transparent);
   /* A gradient Background paints over the solid fill; `none` for a solid theme.
      Themed sections (-inverted/-primary/…) reset this to `none` via themeToCss,
      so they keep their flat accent rather than inheriting the page gradient. */
@@ -2461,17 +2777,60 @@
    margin utilities are scoped to `.shuffle-block` (every margin-bearing block
    carries it, in editor + published render) so they out-specify the paragraph /
    heading `margin: 0` resets (`.container > p`, `.pp-section p`, etc.). */
-.py-0  { padding-block: 0; }
-.py-4  { padding-block: calc(var(--pp-pad-scale, 1) * 1rem); }      /* 16px */
-.py-8  { padding-block: calc(var(--pp-pad-scale, 1) * 2rem); }      /* 32px */
-.py-12 { padding-block: calc(var(--pp-pad-scale, 1) * 3rem); }      /* 48px */
-.py-16 { padding-block: calc(var(--pp-pad-scale, 1) * 4rem); }      /* 64px */
-.py-20 { padding-block: calc(var(--pp-pad-scale, 1) * 5rem); }      /* 80px */
-.py-24 { padding-block: calc(var(--pp-pad-scale, 1) * 6rem); }      /* 96px */
-.py-30 { padding-block: calc(var(--pp-pad-scale, 1) * 7.5rem); }    /* 120px */
-.py-40 { padding-block: calc(var(--pp-pad-scale, 1) * 10rem); }     /* 160px */
-.py-50 { padding-block: calc(var(--pp-pad-scale, 1) * 12.5rem); }   /* 200px */
-.py-60 { padding-block: calc(var(--pp-pad-scale, 1) * 15rem); }     /* 240px */
+.py-0 {
+  padding-block: 0;
+}
+
+.py-4 {
+  padding-block: calc(var(--pp-pad-scale, 1) * 1rem);
+}
+
+/* 16px */
+.py-8 {
+  padding-block: calc(var(--pp-pad-scale, 1) * 2rem);
+}
+
+/* 32px */
+.py-12 {
+  padding-block: calc(var(--pp-pad-scale, 1) * 3rem);
+}
+
+/* 48px */
+.py-16 {
+  padding-block: calc(var(--pp-pad-scale, 1) * 4rem);
+}
+
+/* 64px */
+.py-20 {
+  padding-block: calc(var(--pp-pad-scale, 1) * 5rem);
+}
+
+/* 80px */
+.py-24 {
+  padding-block: calc(var(--pp-pad-scale, 1) * 6rem);
+}
+
+/* 96px */
+.py-30 {
+  padding-block: calc(var(--pp-pad-scale, 1) * 7.5rem);
+}
+
+/* 120px */
+.py-40 {
+  padding-block: calc(var(--pp-pad-scale, 1) * 10rem);
+}
+
+/* 160px */
+.py-50 {
+  padding-block: calc(var(--pp-pad-scale, 1) * 12.5rem);
+}
+
+/* 200px */
+.py-60 {
+  padding-block: calc(var(--pp-pad-scale, 1) * 15rem);
+}
+
+/* 240px */
 
 /* Block top-margin = pagy's `--default-margin` model. Every stacked block's
    spacing is its top margin, defaulting to a per-context Auto value; an explicit
@@ -2480,24 +2839,77 @@
    Auto stays distinct from an explicit 0 (collapse). The per-context rules
    below (specificity 0,2,0) read it and out-specify the `.pp-section p` /
    `.container > p` margin resets. */
-.shuffle-block.mt-0    { --pp-mt: 0px; }
-.shuffle-block.mt-px   { --pp-mt: 1px; }
-.shuffle-block.mt-0\.5 { --pp-mt: 2px; }
-.shuffle-block.mt-1    { --pp-mt: 4px; }
-.shuffle-block.mt-2    { --pp-mt: 8px; }
-.shuffle-block.mt-3    { --pp-mt: 12px; }
-.shuffle-block.mt-4    { --pp-mt: 16px; }
-.shuffle-block.mt-6    { --pp-mt: 24px; }
-.shuffle-block.mt-8    { --pp-mt: 32px; }
-.shuffle-block.mt-10   { --pp-mt: 40px; }
-.shuffle-block.mt-12   { --pp-mt: 48px; }
-.shuffle-block.mt-16   { --pp-mt: 64px; }
-.shuffle-block.mt-20   { --pp-mt: 80px; }
-.shuffle-block.mt-24   { --pp-mt: 96px; }
-.shuffle-block.mt-30   { --pp-mt: 120px; }
-.shuffle-block.mt-40   { --pp-mt: 160px; }
-.shuffle-block.mt-50   { --pp-mt: 200px; }
-.shuffle-block.mt-60   { --pp-mt: 240px; }
+.shuffle-block.mt-0 {
+  --pp-mt: 0px;
+}
+
+.shuffle-block.mt-px {
+  --pp-mt: 1px;
+}
+
+.shuffle-block.mt-0\.5 {
+  --pp-mt: 2px;
+}
+
+.shuffle-block.mt-1 {
+  --pp-mt: 4px;
+}
+
+.shuffle-block.mt-2 {
+  --pp-mt: 8px;
+}
+
+.shuffle-block.mt-3 {
+  --pp-mt: 12px;
+}
+
+.shuffle-block.mt-4 {
+  --pp-mt: 16px;
+}
+
+.shuffle-block.mt-6 {
+  --pp-mt: 24px;
+}
+
+.shuffle-block.mt-8 {
+  --pp-mt: 32px;
+}
+
+.shuffle-block.mt-10 {
+  --pp-mt: 40px;
+}
+
+.shuffle-block.mt-12 {
+  --pp-mt: 48px;
+}
+
+.shuffle-block.mt-16 {
+  --pp-mt: 64px;
+}
+
+.shuffle-block.mt-20 {
+  --pp-mt: 80px;
+}
+
+.shuffle-block.mt-24 {
+  --pp-mt: 96px;
+}
+
+.shuffle-block.mt-30 {
+  --pp-mt: 120px;
+}
+
+.shuffle-block.mt-40 {
+  --pp-mt: 160px;
+}
+
+.shuffle-block.mt-50 {
+  --pp-mt: 200px;
+}
+
+.shuffle-block.mt-60 {
+  --pp-mt: 240px;
+}
 
 /* Per-context resolution of the block margin. A container has NO flex gap — a
    child's spacing IS its margin, applied on the container's MAIN AXIS (so it
@@ -2505,25 +2917,42 @@
    vertical, left-margin when horizontal. Auto = 16px (the default rhythm);
    sections/cards keep their own spacing, so their Auto is 0 and an explicit
    margin is additive. The first child never gets a leading margin. */
-.pp-section > .shuffle-block { margin-top: var(--pp-mt, 0px); }
-.pp-card > .shuffle-block { margin-top: var(--pp-mt, 0px); }
-.container > .shuffle-block { margin-top: var(--pp-mt, 16px); }
-.container > .shuffle-block:first-child { margin-top: 0; }
+.pp-section>.shuffle-block {
+  margin-top: var(--pp-mt, 0px);
+}
+
+.pp-card>.shuffle-block {
+  margin-top: var(--pp-mt, 0px);
+}
+
+.container>.shuffle-block {
+  margin-top: var(--pp-mt, 16px);
+}
+
+.container>.shuffle-block:first-child {
+  margin-top: 0;
+}
+
 /* Horizontal stack: the same `--pp-mt` value becomes the leading LEFT margin;
    the top margin is irrelevant on this axis, so zero it. Children size to their
    content (shuffle defaults every block to `width: 100%`, right for a vertical
    column but it would make each item fill the row and wrap) — justify-content
    then distributes them along the row. */
-.container.-horizontal > .shuffle-block {
+.container.-horizontal>.shuffle-block {
   margin-top: 0;
   margin-left: var(--pp-mt, 16px);
   width: auto;
 }
-.container.-horizontal > .shuffle-block:first-child { margin-left: 0; }
+
+.container.-horizontal>.shuffle-block:first-child {
+  margin-left: 0;
+}
 
 /* Themed sections (`theme -inverted` etc. — scopes from themeToCss)
    recolor their text along with the background. */
-.pp-section.theme { color: var(--color-neutral); }
+.pp-section.theme {
+  color: var(--color-neutral);
+}
 
 /* Minimum height + vertical content alignment (pagy's `.section.-medium`
    / `.-large` and `-align-center` / `-align-bottom`). The section is a
@@ -2532,11 +2961,25 @@
    like `stretch`, which would balloon the auto-sized rows (and the blocks
    in them) to fill any min-height room. `start` packs rows at natural
    size up top; the center/bottom variants override it. */
-.pp-section { align-content: start; }
-.pp-section[data-min-height="medium"] { min-height: 66dvh; }
-.pp-section[data-min-height="large"]  { min-height: 100dvh; }
-.pp-section[data-content-align="center"] { align-content: center; }
-.pp-section[data-content-align="bottom"] { align-content: end; }
+.pp-section {
+  align-content: start;
+}
+
+.pp-section[data-min-height="medium"] {
+  min-height: 66dvh;
+}
+
+.pp-section[data-min-height="large"] {
+  min-height: 100dvh;
+}
+
+.pp-section[data-content-align="center"] {
+  align-content: center;
+}
+
+.pp-section[data-content-align="bottom"] {
+  align-content: end;
+}
 
 /* Background media layer (`SectionBackgroundWidget`) — pagy's
    `.section_image` + `.section_overlay`. Absolutely positioned under
@@ -2551,6 +2994,7 @@
      alongside the solid fill on `.pp-section` — content stays opaque. */
   opacity: var(--pp-bg-opacity, 1);
 }
+
 .pp-section-media img,
 .pp-section-media video {
   position: absolute;
@@ -2559,6 +3003,7 @@
   height: 100%;
   object-fit: cover;
 }
+
 /* Scrim tints toward the section's background color (pagy uses
    `background-color: inherit` for the same effect). */
 .pp-section-media-overlay {
@@ -2566,13 +3011,24 @@
   inset: 0;
   background-color: var(--color-background, #fff);
 }
-.pp-section-media-overlay[data-overlay="light"]  { opacity: 0.25; }
-.pp-section-media-overlay[data-overlay="medium"] { opacity: 0.5; }
-.pp-section-media-overlay[data-overlay="strong"] { opacity: 0.75; }
+
+.pp-section-media-overlay[data-overlay="light"] {
+  opacity: 0.25;
+}
+
+.pp-section-media-overlay[data-overlay="medium"] {
+  opacity: 0.5;
+}
+
+.pp-section-media-overlay[data-overlay="strong"] {
+  opacity: 0.75;
+}
 
 /* Positioned so content paints above the absolutely-positioned media
    layer (paint order: positioned elements in DOM order). */
-.pp-section > .shuffle-block { position: relative; }
+.pp-section>.shuffle-block {
+  position: relative;
+}
 
 /* ── Header / footer bars ───────────────────────────────────────────────────
    The site's top/bottom bars (pagy's `header`; our `footer` mirrors a section).
@@ -2594,9 +3050,12 @@
   background-image: var(--fill-background-image, none);
   box-sizing: border-box;
 }
+
 /* Themed bars recolor their text along with the background (like sections). */
 .pp-header.theme,
-.pp-footer.theme { color: var(--color-neutral); }
+.pp-footer.theme {
+  color: var(--color-neutral);
+}
 
 /* Position: Fixed → the bar sticks to an edge of the scroll viewport (the canvas
    scroller is the containing block, so the bar stays glued while sections scroll
@@ -2608,6 +3067,7 @@
   top: 0;
   z-index: 4;
 }
+
 .pp-footer.-fixed {
   position: sticky;
   bottom: 0;
@@ -2619,8 +3079,16 @@
    above it. */
 /* Transparent / blur bars opt out of the page background fill too (the blur
    tint is painted by the ::before below). */
-.pp-header.-transparent { background-color: transparent; background-image: none; }
-.pp-header.-blur { background-color: transparent; background-image: none; }
+.pp-header.-transparent {
+  background-color: transparent;
+  background-image: none;
+}
+
+.pp-header.-blur {
+  background-color: transparent;
+  background-image: none;
+}
+
 .pp-header.-blur::before {
   content: "";
   position: absolute;
@@ -2638,14 +3106,19 @@
    container query (scoped to `.pb-site`) brings them to life — see the mobile
    block below. The editor canvas has neither element, so its mobile toggle just
    stacks the nav inline (still editable). */
-.pp-header-burger { display: none; }
-.pp-header-mobile { display: none; }
+.pp-header-burger {
+  display: none;
+}
+
+.pp-header-mobile {
+  display: none;
+}
 
 /* Block-margin context — like a section, a bar's children carry their own
    explicit top margin (Auto = 0); no default rhythm is imposed. Positioned so
    content paints above the blur ::before. */
-.pp-header > .shuffle-block,
-.pp-footer > .shuffle-block {
+.pp-header>.shuffle-block,
+.pp-footer>.shuffle-block {
   margin-top: var(--pp-mt, 0px);
   position: relative;
 }
@@ -2662,20 +3135,45 @@
   align-items: stretch;
   justify-content: flex-start;
 }
+
 .container.-horizontal {
   flex-direction: row;
   flex-wrap: wrap;
 }
-.container.-horizontal.-nowrap { flex-wrap: nowrap; }
+
+.container.-horizontal.-nowrap {
+  flex-wrap: nowrap;
+}
+
 /* Cross-axis (align-items) — stretch is the default (no class). */
-.container.-align-start { align-items: flex-start; }
-.container.-align-center { align-items: center; }
-.container.-align-end { align-items: flex-end; }
+.container.-align-start {
+  align-items: flex-start;
+}
+
+.container.-align-center {
+  align-items: center;
+}
+
+.container.-align-end {
+  align-items: flex-end;
+}
+
 /* Main-axis distribution (justify-content) — start is the default (no class). */
-.container.-justify-center { justify-content: center; }
-.container.-justify-end { justify-content: flex-end; }
-.container.-justify-between { justify-content: space-between; }
-.container > p { margin: 0; }
+.container.-justify-center {
+  justify-content: center;
+}
+
+.container.-justify-end {
+  justify-content: flex-end;
+}
+
+.container.-justify-between {
+  justify-content: space-between;
+}
+
+.container>p {
+  margin: 0;
+}
 
 
 .pp-container {
@@ -2697,13 +3195,25 @@
   margin: 0;
   letter-spacing: -0.015em;
 }
+
 /* Per-level default sizes — the fallback when a heading has no `size`
    attr (attr is null → no `pp-size-*` class). Values mirror
    `defaultHeadingSize` in schema.ts (xl / l / s / xs): keep in sync. */
-:is(.pp-section, .pp-header, .pp-footer) h1 { font-size: var(--pb-fs-h1, 64px); }
-:is(.pp-section, .pp-header, .pp-footer) h2 { font-size: var(--pb-fs-h2, 48px); }
-:is(.pp-section, .pp-header, .pp-footer) h3 { font-size: 28px; }
-:is(.pp-section, .pp-header, .pp-footer) h4 { font-size: 22px; }
+:is(.pp-section, .pp-header, .pp-footer) h1 {
+  font-size: var(--pb-fs-h1, 64px);
+}
+
+:is(.pp-section, .pp-header, .pp-footer) h2 {
+  font-size: var(--pb-fs-h2, 48px);
+}
+
+:is(.pp-section, .pp-header, .pp-footer) h3 {
+  font-size: 28px;
+}
+
+:is(.pp-section, .pp-header, .pp-footer) h4 {
+  font-size: 22px;
+}
 
 :is(.pp-section, .pp-header, .pp-footer) p {
   margin: 0;
@@ -2729,24 +3239,61 @@
    `ATTR_TO_CLASS_PREFIX` in attrClassesPlugin.ts. */
 
 /* Text alignment — paragraph, heading, image caption, button label. */
-.pp-align-left   { text-align: left; }
-.pp-align-center { text-align: center; }
-.pp-align-right  { text-align: right; }
+.pp-align-left {
+  text-align: left;
+}
+
+.pp-align-center {
+  text-align: center;
+}
+
+.pp-align-right {
+  text-align: right;
+}
 
 /* T-shirt sizes for paragraph (font-size). */
-:is(.pp-section, .pp-header, .pp-footer) p.pp-size-xs { font-size: 12px; }
-:is(.pp-section, .pp-header, .pp-footer) p.pp-size-s  { font-size: 14px; }
-:is(.pp-section, .pp-header, .pp-footer) p.pp-size-m  { font-size: 18px; }
-:is(.pp-section, .pp-header, .pp-footer) p.pp-size-l  { font-size: var(--pb-fs-text-l, 22px); }
-:is(.pp-section, .pp-header, .pp-footer) p.pp-size-xl { font-size: var(--pb-fs-text-xl, 28px); }
+:is(.pp-section, .pp-header, .pp-footer) p.pp-size-xs {
+  font-size: 12px;
+}
+
+:is(.pp-section, .pp-header, .pp-footer) p.pp-size-s {
+  font-size: 14px;
+}
+
+:is(.pp-section, .pp-header, .pp-footer) p.pp-size-m {
+  font-size: 18px;
+}
+
+:is(.pp-section, .pp-header, .pp-footer) p.pp-size-l {
+  font-size: var(--pb-fs-text-l, 22px);
+}
+
+:is(.pp-section, .pp-header, .pp-footer) p.pp-size-xl {
+  font-size: var(--pb-fs-text-xl, 28px);
+}
 
 /* T-shirt sizes for headings (font-size). The level attr still
    determines the tag, so we override per-tag at each size. */
-:is(.pp-section, .pp-header, .pp-footer) :is(h1, h2, h3, h4).pp-size-xs { font-size: 22px; }
-:is(.pp-section, .pp-header, .pp-footer) :is(h1, h2, h3, h4).pp-size-s  { font-size: 28px; }
-:is(.pp-section, .pp-header, .pp-footer) :is(h1, h2, h3, h4).pp-size-m  { font-size: var(--pb-fs-heading-m, 36px); }
-:is(.pp-section, .pp-header, .pp-footer) :is(h1, h2, h3, h4).pp-size-l  { font-size: var(--pb-fs-heading-l, 48px); }
-:is(.pp-section, .pp-header, .pp-footer) :is(h1, h2, h3, h4).pp-size-xl { font-size: var(--pb-fs-heading-xl, 64px); }
+:is(.pp-section, .pp-header, .pp-footer) :is(h1, h2, h3, h4).pp-size-xs {
+  font-size: 22px;
+}
+
+:is(.pp-section, .pp-header, .pp-footer) :is(h1, h2, h3, h4).pp-size-s {
+  font-size: 28px;
+}
+
+:is(.pp-section, .pp-header, .pp-footer) :is(h1, h2, h3, h4).pp-size-m {
+  font-size: var(--pb-fs-heading-m, 36px);
+}
+
+:is(.pp-section, .pp-header, .pp-footer) :is(h1, h2, h3, h4).pp-size-l {
+  font-size: var(--pb-fs-heading-l, 48px);
+}
+
+:is(.pp-section, .pp-header, .pp-footer) :is(h1, h2, h3, h4).pp-size-xl {
+  font-size: var(--pb-fs-heading-xl, 64px);
+}
+
 /* XXL — the oversized cover/hero tier (one step past XL, heading-only via
    HEADING_SIZE_OPTIONS). Fluid `clamp` so a giant title (e.g. the Iceland
    deck's ~240px "Iceland") scales with the viewport instead of needing a fixed
@@ -2765,16 +3312,53 @@
 /* The color picker drives `--pp-btn-color` (the chosen hue) + `--pp-btn-on`
    (its contrast pair for filled text); the variant rules below decide which
    property each lands on. */
-.pp-button.pp-color-neutral   { --pp-btn-color: var(--color-neutral);   --pp-btn-on: var(--color-background); }
-.pp-button.pp-color-primary   { --pp-btn-color: var(--color-primary);   --pp-btn-on: var(--color-primary-foreground, #fff); --pp-btn-fill: var(--fill-primary-image, none); }
-.pp-button.pp-color-secondary { --pp-btn-color: var(--color-secondary); --pp-btn-on: var(--color-secondary-foreground, var(--color-neutral)); --pp-btn-fill: var(--fill-secondary-image, none); }
-.pp-button.pp-color-tertiary  { --pp-btn-color: var(--color-tertiary);  --pp-btn-on: var(--color-tertiary-foreground, var(--color-neutral)); --pp-btn-fill: var(--fill-tertiary-image, none); }
+.pp-button.pp-color-neutral {
+  --pp-btn-color: var(--color-neutral);
+  --pp-btn-on: var(--color-background);
+}
 
-.pp-button.pp-size-xs { padding: 6px 12px; font-size: 12px; }
-.pp-button.pp-size-s  { padding: 8px 14px; font-size: 13px; }
-.pp-button.pp-size-m  { padding: 10px 18px; font-size: 14px; }
-.pp-button.pp-size-l  { padding: 12px 22px; font-size: 16px; }
-.pp-button.pp-size-xl { padding: 14px 26px; font-size: 18px; }
+.pp-button.pp-color-primary {
+  --pp-btn-color: var(--color-primary);
+  --pp-btn-on: var(--color-primary-foreground, #fff);
+  --pp-btn-fill: var(--fill-primary-image, none);
+}
+
+.pp-button.pp-color-secondary {
+  --pp-btn-color: var(--color-secondary);
+  --pp-btn-on: var(--color-secondary-foreground, var(--color-neutral));
+  --pp-btn-fill: var(--fill-secondary-image, none);
+}
+
+.pp-button.pp-color-tertiary {
+  --pp-btn-color: var(--color-tertiary);
+  --pp-btn-on: var(--color-tertiary-foreground, var(--color-neutral));
+  --pp-btn-fill: var(--fill-tertiary-image, none);
+}
+
+.pp-button.pp-size-xs {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.pp-button.pp-size-s {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.pp-button.pp-size-m {
+  padding: 10px 18px;
+  font-size: 14px;
+}
+
+.pp-button.pp-size-l {
+  padding: 12px 22px;
+  font-size: 16px;
+}
+
+.pp-button.pp-size-xl {
+  padding: 14px 26px;
+  font-size: 18px;
+}
 
 /* `justify-self` + `width` are owned entirely by these modifiers (every
    button always carries a `pp-width-*` and `pp-align-*` class — both
@@ -2784,12 +3368,26 @@
    comes last and overrides to `stretch` so it spans — and therefore
    resizes across — its whole column range regardless of align. Fit only
    sets the width and leaves `justify-self` to the align rules. */
-.pp-button.pp-align-left   { justify-self: start;  }
-.pp-button.pp-align-center { justify-self: center; }
-.pp-button.pp-align-right  { justify-self: end;    }
+.pp-button.pp-align-left {
+  justify-self: start;
+}
 
-.pp-button.pp-width-fit  { width: auto; }
-.pp-button.pp-width-fill { justify-self: stretch; width: 100%; }
+.pp-button.pp-align-center {
+  justify-self: center;
+}
+
+.pp-button.pp-align-right {
+  justify-self: end;
+}
+
+.pp-button.pp-width-fit {
+  width: auto;
+}
+
+.pp-button.pp-width-fill {
+  justify-self: stretch;
+  width: 100%;
+}
 
 /* Row/container vertical alignment isn't classed here: shuffle owns it via
    its `alignment` attr, written as an inline `align-items` style on the
@@ -2810,6 +3408,7 @@
   border-radius: 28px;
   overflow: hidden;
 }
+
 /* Background layer — theme color + optional image (`--pp-card-image`), painted on
    an absolutely-positioned pseudo so `--pp-bg-opacity` fades color AND image
    together while the content above stays fully opaque (element `opacity` would
@@ -2829,26 +3428,55 @@
   background-position: center;
   opacity: var(--pp-bg-opacity, 1);
 }
+
 /* Keep content above the background/overlay layer. */
-.pp-card > * {
+.pp-card>* {
   position: relative;
   z-index: 1;
 }
-.pp-card.pp-padding-xs { padding: 8px; }
-.pp-card.pp-padding-s  { padding: 16px; }
-.pp-card.pp-padding-m  { padding: 24px; }
-.pp-card.pp-padding-l  { padding: 32px; }
-.pp-card.pp-padding-xl { padding: 40px; }
-.pp-card.pp-radius-none   { border-radius: 0; }
-.pp-card.pp-radius-medium { border-radius: 12px; }
-.pp-card.pp-radius-large  { border-radius: 28px; }
+
+.pp-card.pp-padding-xs {
+  padding: 8px;
+}
+
+.pp-card.pp-padding-s {
+  padding: 16px;
+}
+
+.pp-card.pp-padding-m {
+  padding: 24px;
+}
+
+.pp-card.pp-padding-l {
+  padding: 32px;
+}
+
+.pp-card.pp-padding-xl {
+  padding: 40px;
+}
+
+.pp-card.pp-radius-none {
+  border-radius: 0;
+}
+
+.pp-card.pp-radius-medium {
+  border-radius: 12px;
+}
+
+.pp-card.pp-radius-large {
+  border-radius: 28px;
+}
+
 /* Color = a self-rescoping theme variant, exactly like `.pp-section`. The card
    carries `theme -X` (default included), so `themeToCss`'s `.theme.-X` scope
    redefines `--color-background` / `--color-neutral` ON the card; the base
    `.pp-card` above already paints `--color-background`, and text follows the
    variant's neutral. The card's palette therefore comes only from its own
    variant — never from the section it's nested in. */
-.pp-card.theme { color: var(--color-neutral); }
+.pp-card.theme {
+  color: var(--color-neutral);
+}
+
 /* Image overlay scrim — a dark wash for text contrast. It's the topmost
    background layer on the same `::before` (above the image, below the content),
    so cards still need only the two pseudo-elements (`::before` background,
@@ -2857,14 +3485,17 @@
   background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
     var(--pp-card-image, none);
 }
+
 .pp-card.pp-overlay-medium::before {
   background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
     var(--pp-card-image, none);
 }
+
 .pp-card.pp-overlay-strong::before {
   background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
     var(--pp-card-image, none);
 }
+
 /* Style — plain (default) / inset hairline / drop shadow, mirroring the image &
    video `pp-frame-*` vocabulary (applied via attrClassesPlugin). Shadow is a
    drop shadow on the card box; `overflow: hidden` clips the children, never the
@@ -2873,6 +3504,7 @@
 .pp-card.pp-frame-shadow {
   box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.35);
 }
+
 .pp-card.pp-frame-inset::before {
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
@@ -2890,6 +3522,7 @@
   /* Gradient accent fill for filled buttons; "none" for a solid accent. */
   --pp-btn-fill: none;
 }
+
 .pp-button,
 .pb-canvas-scroll .ProseMirror a.pp-button {
   /* `justify-self` (start/center/end vs stretch) and `width` are set by
@@ -2917,20 +3550,20 @@
      a split second. Forcing nowrap eliminates that. */
   white-space: nowrap;
 }
+
 /* `color` is `!important` to beat the canvas's generic `a` link color (a
    higher-specificity rule); the original variants did the same. */
 /* Filled: color fills the button, text is its contrast pair. The fill fades
    via `--pp-bg-opacity` (background-only opacity) while the label stays opaque. */
 .pp-button--primary {
-  background: color-mix(
-    in srgb,
-    var(--pp-btn-color) calc(var(--pp-bg-opacity, 1) * 100%),
-    transparent
-  );
+  background: color-mix(in srgb,
+      var(--pp-btn-color) calc(var(--pp-bg-opacity, 1) * 100%),
+      transparent);
   /* A gradient accent paints over the solid fill; "none" for a solid accent. */
   background-image: var(--pp-btn-fill, none);
   color: var(--pp-btn-on) !important;
 }
+
 /* Outline: transparent fill, the color is BOTH the text and the border — pagy
    renders e.g. purple text + purple hairline, not a filled pill. The border must
    ride the page theme (`--pp-btn-color`, set from `--color-*`), NOT the editor
@@ -2943,11 +3576,13 @@
   color: var(--pp-btn-color) !important;
   border: 1px solid var(--pp-btn-color);
 }
+
 /* Ghost: no fill, no border — the color is the text. */
 .pp-button--ghost {
   background: transparent;
   color: var(--pp-btn-color) !important;
 }
+
 /* Dead-end nav action (prev on the first page, next on the last) — clearly a
    no-op: dimmed, not clickable, no hover affordance. */
 .pp-button[aria-disabled="true"] {
@@ -2966,44 +3601,60 @@
 }
 
 /* Shape — corner radius (consumed by `.pp-button` border-radius above). */
-.button-radius-none   { --pp-btn-radius: 0; }
-.button-radius-small  { --pp-btn-radius: 8px; }
-.button-radius-medium { --pp-btn-radius: 12px; }
+.button-radius-none {
+  --pp-btn-radius: 0;
+}
+
+.button-radius-small {
+  --pp-btn-radius: 8px;
+}
+
+.button-radius-medium {
+  --pp-btn-radius: 12px;
+}
 
 /* Style: thick — a heavier, colored outline. */
 .button-style-thick .pp-button--secondary {
   border-width: 2px;
   border-color: var(--pp-btn-color);
 }
+
 /* soft — a quiet neutral hairline on the outline (not the color). */
 .button-style-soft .pp-button--secondary {
   border-color: color-mix(in srgb, var(--pp-btn-shadow) 14%, transparent);
 }
+
 /* shadow — lifted on a soft drop shadow + hairline. */
 .button-style-shadow .pp-button {
   box-shadow:
     0 2px 6px -1px color-mix(in srgb, var(--pp-btn-shadow) 18%, transparent),
     inset 0 0 0 1px color-mix(in srgb, var(--pp-btn-shadow) 6%, transparent);
 }
+
 .button-style-shadow .pp-button:active {
   box-shadow: 0 0 2px -1px color-mix(in srgb, var(--pp-btn-shadow) 12%, transparent);
   transform: translateY(1px);
 }
+
 /* sharp — a solid bottom "lip" that compresses on press. */
 .button-style-sharp .pp-button {
   box-shadow: inset 0 -5px 0 color-mix(in srgb, var(--pp-btn-shadow) 12%, transparent);
 }
+
 .button-style-sharp .pp-button:active {
   box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--pp-btn-shadow) 12%, transparent);
   transform: translateY(1px);
 }
+
 /* brutal — a 2px frame + hard offset shadow that slams down on press. */
 .button-style-brutal .pp-button {
   box-shadow: inset 0 0 0 2px var(--pp-btn-shadow), 2px 2px 0 var(--pp-btn-shadow);
 }
+
 .button-style-brutal .pp-button--secondary {
   background: var(--color-background, #ffffff);
 }
+
 .button-style-brutal .pp-button:active {
   box-shadow: inset 0 0 0 2px var(--pp-btn-shadow), 0 0 0 var(--pp-btn-shadow);
   transform: translate(2px, 2px);
@@ -3028,24 +3679,38 @@
   background: var(--pp-field-bg, color-mix(in srgb, var(--color-neutral, #1f2937) 6%, transparent));
   border: 1px solid var(--pp-field-border, transparent);
 }
+
 .pp-field-text {
   opacity: 0.5;
 }
 
 /* Shape — corner radius. */
-.input-shape-radius-none   { --pp-field-radius: 0; }
-.input-shape-radius-small  { --pp-field-radius: 6px; }
-.input-shape-radius-medium { --pp-field-radius: 12px; }
-.input-shape-radius-large  { --pp-field-radius: 100px; }
+.input-shape-radius-none {
+  --pp-field-radius: 0;
+}
+
+.input-shape-radius-small {
+  --pp-field-radius: 6px;
+}
+
+.input-shape-radius-medium {
+  --pp-field-radius: 12px;
+}
+
+.input-shape-radius-large {
+  --pp-field-radius: 100px;
+}
 
 /* Style — fill treatment (solid is the `.pp-field` default above). */
 .input-style-outline .pp-field {
   --pp-field-bg: transparent;
   --pp-field-border: color-mix(in srgb, var(--color-neutral, #1f2937) 22%, transparent);
 }
+
 .input-style-soft .pp-field {
   --pp-field-bg: color-mix(in srgb, var(--color-neutral, #1f2937) 4%, transparent);
 }
+
 .input-style-line .pp-field {
   --pp-field-bg: transparent;
   border: 0;
@@ -3069,6 +3734,7 @@
      of how narrow the media inside is. */
   width: 100%;
 }
+
 .pb-image-media {
   position: relative;
   /* The second-level resize (pagy's image `width`): a % of the footprint, set
@@ -3082,15 +3748,18 @@
      (default 1, a no-op). No text here, so this is the whole visual. */
   opacity: var(--pp-bg-opacity, 1);
 }
+
 /* Runtime link wrapper: `display: contents` adds no box, so the figure stays
    the grid item and `.pb-image-media` keeps its sizing/align selectors. The
    media shows a pointer cursor to signal the image is clickable. */
 .pb-image-link {
   display: contents;
 }
+
 .pb-image[data-linked] .pb-image-media {
   cursor: pointer;
 }
+
 /* Editor-only "this image is a link" badge — a small chip in the media's top
    corner. The runtime never renders it (it emits a real <a> instead). */
 .pb-image-link-badge {
@@ -3108,13 +3777,23 @@
   background: rgba(15, 17, 21, 0.66);
   pointer-events: none;
 }
+
 /* Place the media within the footprint — block-level auto margins, robust in
    every container the figure can sit in (it's a normal block box). The `align`
    attr (default `center`) emits `pp-align-*` on the FIGURE; at full width there's
    no free space, so all three are inert. */
-.pb-image.pp-align-left   .pb-image-media { margin-inline: 0 auto; }
-.pb-image.pp-align-center .pb-image-media { margin-inline: auto; }
-.pb-image.pp-align-right  .pb-image-media { margin-inline: auto 0; }
+.pb-image.pp-align-left .pb-image-media {
+  margin-inline: 0 auto;
+}
+
+.pb-image.pp-align-center .pb-image-media {
+  margin-inline: auto;
+}
+
+.pb-image.pp-align-right .pb-image-media {
+  margin-inline: auto 0;
+}
+
 .pb-image-media img {
   width: 100%;
   height: auto;
@@ -3145,6 +3824,7 @@
   cursor: pointer;
   pointer-events: auto;
 }
+
 .pb-image-empty:hover {
   border-color: var(--pb-accent);
   color: var(--pb-text);
@@ -3152,26 +3832,51 @@
 
 /* Aspect ratio (rectangle shapes). "original" → natural intrinsic. Set on the
    figure; the var inherits to the img. */
-.pb-image[data-aspect="16/9"]     { --aspect-ratio: 16 / 9; }
-.pb-image[data-aspect="3/2"]      { --aspect-ratio: 3 / 2; }
-.pb-image[data-aspect="4/3"]      { --aspect-ratio: 4 / 3; }
-.pb-image[data-aspect="original"] { --aspect-ratio: auto; }
+.pb-image[data-aspect="16/9"] {
+  --aspect-ratio: 16 / 9;
+}
+
+.pb-image[data-aspect="3/2"] {
+  --aspect-ratio: 3 / 2;
+}
+
+.pb-image[data-aspect="4/3"] {
+  --aspect-ratio: 4 / 3;
+}
+
+.pb-image[data-aspect="original"] {
+  --aspect-ratio: auto;
+}
 
 /* Corners. */
-.pb-image.pp-radius-none   { --radius: 0; }
-.pb-image.pp-radius-medium { --radius: 12px; }
-.pb-image.pp-radius-large  { --radius: 28px; }
+.pb-image.pp-radius-none {
+  --radius: 0;
+}
+
+.pb-image.pp-radius-medium {
+  --radius: 12px;
+}
+
+.pb-image.pp-radius-large {
+  --radius: 28px;
+}
 
 /* Shape — square/circle force a 1:1 ratio (overriding aspect); circle
    is fully round (wins over any corner radius, so listed last). */
 .pb-image.pp-shape-square,
-.pb-image.pp-shape-circle { --aspect-ratio: 1 / 1; }
-.pb-image.pp-shape-circle { --radius: 9999px; }
+.pb-image.pp-shape-circle {
+  --aspect-ratio: 1 / 1;
+}
+
+.pb-image.pp-shape-circle {
+  --radius: 9999px;
+}
 
 /* Style — plain (default) / inset hairline / drop shadow, on the framed media. */
 .pb-image.pp-frame-shadow .pb-image-media {
   box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.35);
 }
+
 .pb-image.pp-frame-inset .pb-image-media::before {
   content: "";
   position: absolute;
@@ -3191,6 +3896,7 @@
   margin: 0;
   width: 100%;
 }
+
 .pb-vector-media {
   /* Width as a % of the footprint — set inline by the NodeView / runtime walker
      (a string `style` on the figure can't carry it reliably); the SVG fills the
@@ -3198,18 +3904,29 @@
   width: 100%;
   opacity: var(--pp-bg-opacity, 1);
 }
+
 /* Place the media within the footprint — block-level auto margins, like the
    image. The `align` attr emits `pp-align-*` on the figure; at full width
    there's no free space, so all three are inert. */
-.pb-vector.pp-align-left   .pb-vector-media { margin-inline: 0 auto; }
-.pb-vector.pp-align-center .pb-vector-media { margin-inline: auto; }
-.pb-vector.pp-align-right  .pb-vector-media { margin-inline: auto 0; }
-.pb-vector-media > svg,
+.pb-vector.pp-align-left .pb-vector-media {
+  margin-inline: 0 auto;
+}
+
+.pb-vector.pp-align-center .pb-vector-media {
+  margin-inline: auto;
+}
+
+.pb-vector.pp-align-right .pb-vector-media {
+  margin-inline: auto 0;
+}
+
+.pb-vector-media>svg,
 .pb-vector-media img {
   display: block;
   width: 100%;
   height: auto;
 }
+
 /* Recolor a monochrome SVG: `data-recolor` rides with the `pp-text -X` class
    (which sets `color`), and every fill/stroke that isn't explicitly "none"
    adopts `currentColor`. Multicolor art flattens — recolor is opt-in. */
@@ -3217,9 +3934,11 @@
 .pb-vector[data-recolor] .pb-vector-media svg *:not([fill="none"]) {
   fill: currentColor;
 }
+
 .pb-vector[data-recolor] .pb-vector-media svg [stroke]:not([stroke="none"]) {
   stroke: currentColor;
 }
+
 /* Settings-panel SVG code box — monospace + vertical resize. */
 .pb-svg-code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -3238,8 +3957,14 @@
   margin: 0;
   width: 100%;
 }
-.pb-divider[data-variant="dashed"] { border-top-style: dashed; }
-.pb-divider[data-variant="dotted"] { border-top-style: dotted; }
+
+.pb-divider[data-variant="dashed"] {
+  border-top-style: dashed;
+}
+
+.pb-divider[data-variant="dotted"] {
+  border-top-style: dotted;
+}
 
 /* ──────────────────────────────────────────────────────────────────
    Progress — bar + ring indicator (builder NodeView + runtime share this).
@@ -3252,9 +3977,18 @@
   --pp-progress-fill: var(--color-primary);
   --pp-progress-track: color-mix(in srgb, currentColor 14%, transparent);
 }
-.pb-progress[data-color="secondary"] { --pp-progress-fill: var(--color-secondary); }
-.pb-progress[data-color="tertiary"] { --pp-progress-fill: var(--color-tertiary); }
-.pb-progress[data-color="neutral"] { --pp-progress-fill: var(--color-neutral); }
+
+.pb-progress[data-color="secondary"] {
+  --pp-progress-fill: var(--color-secondary);
+}
+
+.pb-progress[data-color="tertiary"] {
+  --pp-progress-fill: var(--color-tertiary);
+}
+
+.pb-progress[data-color="neutral"] {
+  --pp-progress-fill: var(--color-neutral);
+}
 
 /* Bar form */
 .pb-progress-bar {
@@ -3262,6 +3996,7 @@
   flex-direction: column;
   gap: 0.375rem;
 }
+
 .pb-progress-bar-head {
   display: flex;
   align-items: baseline;
@@ -3269,18 +4004,24 @@
   gap: 0.5rem;
   font-size: 0.875rem;
 }
-.pb-progress-bar-label { font-weight: 500; }
+
+.pb-progress-bar-label {
+  font-weight: 500;
+}
+
 .pb-progress-bar-value {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--pp-progress-fill);
 }
+
 .pb-progress-bar-track {
   height: 10px;
   border-radius: 999px;
   background: var(--pp-progress-track);
   overflow: hidden;
 }
+
 .pb-progress-bar-fill {
   height: 100%;
   border-radius: inherit;
@@ -3293,6 +4034,7 @@
   display: flex;
   justify-content: center;
 }
+
 .pb-progress-ring {
   position: relative;
   display: inline-grid;
@@ -3300,16 +4042,20 @@
   width: 120px;
   height: 120px;
 }
+
 .pb-progress-ring-svg {
   width: 100%;
   height: 100%;
-  transform: rotate(-90deg); /* start the fill at 12 o'clock */
+  transform: rotate(-90deg);
+  /* start the fill at 12 o'clock */
 }
+
 .pb-progress-ring-track {
   fill: none;
   stroke: var(--pp-progress-track);
   stroke-width: 8;
 }
+
 .pb-progress-ring-fill {
   fill: none;
   stroke: var(--pp-progress-fill);
@@ -3317,12 +4063,14 @@
   stroke-linecap: round;
   transition: stroke-dashoffset 0.4s ease;
 }
+
 .pb-progress-ring-value {
   position: absolute;
   font-size: 1.25rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+
 .pb-progress-ring-label {
   position: absolute;
   bottom: -1.5rem;
@@ -3349,8 +4097,14 @@
   border-radius: 8px;
   cursor: pointer;
 }
-.pb-block-add:hover { opacity: 1; }
-.pb-block-add--nested { margin-top: 0.4rem; }
+
+.pb-block-add:hover {
+  opacity: 1;
+}
+
+.pb-block-add--nested {
+  margin-top: 0.4rem;
+}
 
 /* ── Accordion (shared builder + runtime) ───────────────────────── */
 .pb-accordion {
@@ -3359,18 +4113,24 @@
   gap: 0.5rem;
   width: 100%;
 }
+
 .pb-accordion-items {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
+
 .pb-accordion-item {
   border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
   border-radius: 10px;
   overflow: hidden;
   position: relative;
 }
-.pb-accordion-item-content { display: block; }
+
+.pb-accordion-item-content {
+  display: block;
+}
+
 .pb-accordion-header {
   display: flex;
   align-items: center;
@@ -3385,7 +4145,12 @@
   color: inherit;
   cursor: pointer;
 }
-.pb-accordion-header-text { flex: 1; outline: none; }
+
+.pb-accordion-header-text {
+  flex: 1;
+  outline: none;
+}
+
 /* CSS caret (shared) — points right, rotates down when the row is open. */
 .pb-accordion-caret {
   flex: none;
@@ -3397,10 +4162,23 @@
   opacity: 0.6;
   transition: transform 0.15s ease;
 }
-.pb-accordion-item[data-open] .pb-accordion-caret { transform: rotate(90deg); }
-.pb-accordion-panel { padding: 0.2rem 0.85rem 0.7rem; }
-.pb-accordion-panel[hidden] { display: none; }
-.pb-accordion-panel-content { outline: none; }
+
+.pb-accordion-item[data-open] .pb-accordion-caret {
+  transform: rotate(90deg);
+}
+
+.pb-accordion-panel {
+  padding: 0.2rem 0.85rem 0.7rem;
+}
+
+.pb-accordion-panel[hidden] {
+  display: none;
+}
+
+.pb-accordion-panel-content {
+  outline: none;
+}
+
 /* Delete-row button — builder chrome, floats at the row's top-right. */
 .pb-accordion-item-delete,
 .pb-tab-delete {
@@ -3420,28 +4198,46 @@
   cursor: pointer;
   transition: opacity 0.12s ease;
 }
+
 .pb-accordion-item:hover .pb-accordion-item-delete,
-.pb-tab:hover .pb-tab-delete { opacity: 0.75; }
+.pb-tab:hover .pb-tab-delete {
+  opacity: 0.75;
+}
+
 .pb-accordion-item-delete:hover,
-.pb-tab-delete:hover { opacity: 1; }
+.pb-tab-delete:hover {
+  opacity: 1;
+}
+
 .pb-accordion-item-delete:disabled,
-.pb-tab-delete:disabled { opacity: 0; pointer-events: none; }
+.pb-tab-delete:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
 
 /* ── Tabs ────────────────────────────────────────────────────────── */
-.pb-tabs { width: 100%; }
+.pb-tabs {
+  width: 100%;
+}
+
 /* Builder: the tab editors stacked (label chip above its panel). */
 .pb-tabs-items {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
 }
+
 .pb-tab {
   position: relative;
   border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
   border-radius: 10px;
   overflow: hidden;
 }
-.pb-tab-content { display: block; }
+
+.pb-tab-content {
+  display: block;
+}
+
 /* Runtime: the label strip (a row of tab buttons). */
 .pb-tabs-list {
   display: flex;
@@ -3450,6 +4246,7 @@
   border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
   margin-bottom: 0.75rem;
 }
+
 .pb-tab-label {
   display: inline-block;
   padding: 0.45rem 0.85rem;
@@ -3461,20 +4258,32 @@
   cursor: pointer;
   outline: none;
 }
-.pb-tab-label-text { outline: none; }
+
+.pb-tab-label-text {
+  outline: none;
+}
+
 /* Runtime active tab. */
-.pb-tabs-list > .pb-tab-label {
+.pb-tabs-list>.pb-tab-label {
   border-radius: 8px 8px 0 0;
   opacity: 0.6;
   margin-bottom: -1px;
   border-bottom: 2px solid transparent;
 }
-.pb-tabs-list > .pb-tab-label[data-active] {
+
+.pb-tabs-list>.pb-tab-label[data-active] {
   opacity: 1;
   border-bottom-color: var(--color-primary, currentColor);
 }
-.pb-tab-panel { padding: 0.4rem 0.1rem; outline: none; }
-.pb-tab-panel[hidden] { display: none; }
+
+.pb-tab-panel {
+  padding: 0.4rem 0.1rem;
+  outline: none;
+}
+
+.pb-tab-panel[hidden] {
+  display: none;
+}
 
 /* ──────────────────────────────────────────────────────────────────
    Table (prosemirror-tables) — borders + mobile scroll + settings ops
@@ -3485,6 +4294,7 @@
   width: 100%;
   overflow-x: auto;
 }
+
 /* Base cell styling for BOTH the runtime (`.pb-table`) and builder
    (`.tableWrapper`) wrappers. The `table` in each selector lifts specificity
    above prosemirror-tables' package `.ProseMirror td/th` rule, so these win in
@@ -3495,6 +4305,7 @@
   width: 100%;
   table-layout: fixed;
 }
+
 .pb-table table td,
 .pb-table table th,
 .tableWrapper table td,
@@ -3504,31 +4315,50 @@
   vertical-align: top;
   text-align: left;
 }
+
 .pb-table table th,
 .tableWrapper table th {
   background: color-mix(in srgb, currentColor 7%, transparent);
   font-weight: 600;
 }
-.pb-table table th > *,
-.pb-table table td > *,
-.tableWrapper table th > *,
-.tableWrapper table td > * { margin: 0; }
+
+.pb-table table th>*,
+.pb-table table td>*,
+.tableWrapper table th>*,
+.tableWrapper table td>* {
+  margin: 0;
+}
 
 /* Style variants — the `pp-table--*` class rides on the wrapper (set directly by
    the runtime walker, added as a node decoration in the builder). Placed AFTER
    the base block so equal-specificity overrides win by source order. */
 .pp-table--rows table td,
-.pp-table--rows table th { border-left: none; border-right: none; }
+.pp-table--rows table th {
+  border-left: none;
+  border-right: none;
+}
+
 .pp-table--none table td,
-.pp-table--none table th { border: none; }
+.pp-table--none table th {
+  border: none;
+}
+
 .pp-table--striped table tbody tr:nth-child(even) td {
   background: color-mix(in srgb, currentColor 4%, transparent);
 }
+
 .pp-table--compact table td,
-.pp-table--compact table th { padding: 0.25rem 0.45rem; }
+.pp-table--compact table th {
+  padding: 0.25rem 0.45rem;
+}
 
 /* Delete-row / delete-column glyphs in the floating table toolbar. */
-.pb-table-tool-glyph { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em; }
+.pb-table-tool-glyph {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
 .pb-field-hint {
   margin: 0.1rem 0 0;
   font-size: 0.68rem;
@@ -3552,6 +4382,7 @@
   border-radius: var(--radius);
   overflow: hidden;
 }
+
 .pb-video video {
   display: block;
   width: 100%;
@@ -3564,6 +4395,7 @@
   border-radius: var(--radius);
   background: #0b0b0f;
 }
+
 /* The media IS the video's "background" — fade it via `--pp-bg-opacity`. */
 .pb-video video,
 .pb-video .pb-media-placeholder {
@@ -3587,12 +4419,22 @@
 
 /* Corners + Style reuse the image vocabulary (applied via
    `attrClassesPlugin`: `pp-radius-*` / `pp-frame-*`). */
-.pb-video.pp-radius-none   { --radius: 0; }
-.pb-video.pp-radius-medium { --radius: 12px; }
-.pb-video.pp-radius-large  { --radius: 28px; }
+.pb-video.pp-radius-none {
+  --radius: 0;
+}
+
+.pb-video.pp-radius-medium {
+  --radius: 12px;
+}
+
+.pb-video.pp-radius-large {
+  --radius: 28px;
+}
+
 .pb-video.pp-frame-shadow {
   box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.35);
 }
+
 .pb-video.pp-frame-inset::before {
   content: "";
   position: absolute;
@@ -3616,9 +4458,19 @@
   border-radius: var(--radius);
   overflow: hidden;
 }
-.pb-embed[data-aspect="16/9"] { --aspect-ratio: 16 / 9; }
-.pb-embed[data-aspect="4/3"]  { --aspect-ratio: 4 / 3; }
-.pb-embed[data-aspect="1/1"]  { --aspect-ratio: 1 / 1; }
+
+.pb-embed[data-aspect="16/9"] {
+  --aspect-ratio: 16 / 9;
+}
+
+.pb-embed[data-aspect="4/3"] {
+  --aspect-ratio: 4 / 3;
+}
+
+.pb-embed[data-aspect="1/1"] {
+  --aspect-ratio: 1 / 1;
+}
+
 .pb-embed iframe {
   display: block;
   width: 100%;
@@ -3627,19 +4479,31 @@
   border-radius: var(--radius);
   background: #0b0b0f;
 }
+
 /* The empty-state placeholder takes the chosen aspect too (the global
    `.pb-media-placeholder` keeps its flex centering + grey fill). */
 .pb-embed .pb-media-placeholder {
   aspect-ratio: var(--aspect-ratio, 16 / 9);
 }
+
 /* Corners + Style reuse the image/video vocabulary (`pp-radius-*`/`pp-frame-*`
    applied via attrClassesPlugin). */
-.pb-embed.pp-radius-none   { --radius: 0; }
-.pb-embed.pp-radius-medium { --radius: 12px; }
-.pb-embed.pp-radius-large  { --radius: 28px; }
+.pb-embed.pp-radius-none {
+  --radius: 0;
+}
+
+.pb-embed.pp-radius-medium {
+  --radius: 12px;
+}
+
+.pb-embed.pp-radius-large {
+  --radius: 28px;
+}
+
 .pb-embed.pp-frame-shadow {
   box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.35);
 }
+
 .pb-embed.pp-frame-inset::before {
   content: "";
   position: absolute;
@@ -3657,6 +4521,7 @@
   margin: 0;
   width: 100%;
 }
+
 .pb-audio audio {
   display: block;
   width: 100%;
@@ -3701,11 +4566,25 @@
    brand color the picker shows — e.g. a Tertiary heading is the brand tone even
    inside a `theme -tertiary` section, instead of collapsing to that section's
    contrast color. (Deliberate divergence from pagy, which conflates the two.) */
-.pp-text.-muted { color: var(--color-neutral-80); }
-.pp-text.-light { color: var(--color-neutral-60); }
-.pp-text.-primary { color: var(--accent-primary); }
-.pp-text.-secondary { color: var(--accent-secondary); }
-.pp-text.-tertiary { color: var(--accent-tertiary); }
+.pp-text.-muted {
+  color: var(--color-neutral-80);
+}
+
+.pp-text.-light {
+  color: var(--color-neutral-60);
+}
+
+.pp-text.-primary {
+  color: var(--accent-primary);
+}
+
+.pp-text.-secondary {
+  color: var(--accent-secondary);
+}
+
+.pp-text.-tertiary {
+  color: var(--accent-tertiary);
+}
 
 /* Highlight mark — a marker-style background slot (theme-driven, so retheming
    recolors it for free). Text color is paired per slot for contrast on a
@@ -3718,18 +4597,22 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+
 .pp-highlight.-primary {
   background-color: var(--color-primary);
   color: #fff;
 }
+
 .pp-highlight.-neutral {
   background-color: var(--color-neutral);
   color: var(--color-background);
 }
+
 .pp-highlight.-secondary {
   background-color: var(--color-secondary);
   color: var(--color-neutral);
 }
+
 .pp-highlight.-tertiary {
   background-color: var(--color-tertiary);
   color: var(--color-neutral);
@@ -3757,15 +4640,19 @@
   text-decoration-color: var(--color-neutral-20);
   transition: text-decoration-color 100ms, color 100ms;
 }
+
 .pp-link:hover {
   text-decoration-color: var(--color-neutral-40);
 }
+
 .pp-link.-minimal {
   text-decoration: none;
 }
+
 .pp-link.-minimal:hover {
   color: var(--color-neutral-80);
 }
+
 /* A prev/next link dead-ending at the deck edge — dimmed + inert, like the
    button's disabled state. */
 .pp-link[aria-disabled="true"] {
@@ -3785,6 +4672,7 @@
   text-underline-offset: 2px;
   cursor: pointer;
 }
+
 .pb-site .pp-tooltip-term:hover,
 .pb-site .pp-tooltip-term:focus-visible {
   text-decoration-color: var(--color-neutral-80);
@@ -3797,6 +4685,7 @@
 .ProseMirror .pp-tooltip-term[data-tooltip]:not([data-tooltip=""]) {
   position: relative;
 }
+
 .ProseMirror .pp-tooltip-term[data-tooltip]:not([data-tooltip=""])::after {
   content: attr(data-tooltip);
   position: absolute;
@@ -3822,9 +4711,11 @@
   transition: opacity 80ms ease-out;
   z-index: 50;
 }
+
 .ProseMirror .pp-tooltip-term[data-tooltip]:not([data-tooltip=""]):hover::after {
   opacity: 1;
 }
+
 /* While the edit popup is open it floats above the term — fully suppress the
    hover preview (even mid-hover) so the two don't stack into a double bubble.
    `!important` so it beats the base `::after` rule regardless of its longer
@@ -3858,16 +4749,19 @@
   align-items: center;
   justify-content: center;
 }
+
 .pb-image-preview-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
+
 .pb-image-preview-placeholder {
   color: var(--pb-text-very-soft);
   font-size: 12px;
 }
+
 .pb-image-preview-actions {
   position: absolute;
   inset: auto 0 0 0;
@@ -3878,11 +4772,13 @@
   padding: 8px;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0));
 }
+
 .pb-image-preview[data-empty] .pb-image-preview-actions {
   position: static;
   background: none;
   justify-content: center;
 }
+
 .pb-image-replace {
   font-family: var(--pb-font);
   font-size: 12px;
@@ -3895,9 +4791,11 @@
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
 }
+
 .pb-image-replace:hover {
   background: var(--pb-bg);
 }
+
 .pb-image-delete {
   display: inline-flex;
   align-items: center;
@@ -3910,9 +4808,11 @@
   background: #ef4444;
   cursor: pointer;
 }
+
 .pb-image-delete:hover {
   background: #dc2626;
 }
+
 /* Audio picker: the native control IS the preview, so drop the 16/9
    thumbnail box and stack the control over its actions instead of
    overlaying them (there's no image to scrim). */
@@ -3923,11 +4823,13 @@
   gap: 8px;
   padding: 12px;
 }
+
 .pb-image-preview[data-kind="audio"] .pb-image-preview-actions {
   position: static;
   background: none;
   justify-content: center;
 }
+
 .pb-audio-preview {
   width: 100%;
 }
@@ -3950,6 +4852,7 @@
   box-shadow: var(--pb-popover-shadow);
   font-family: var(--pb-font);
 }
+
 .pb-image-pick-upload {
   width: 100%;
 }
@@ -3962,6 +4865,7 @@
 .shuffle-skeleton {
   opacity: 0;
 }
+
 .shuffle-skeleton-bar {
   background-color: rgba(15, 23, 42, 0.05);
 }
@@ -4009,13 +4913,16 @@
   opacity: 0.85;
   transition: opacity 100ms ease;
 }
+
 .shuffle-left-resize-handle:hover,
 .shuffle-right-resize-handle:hover {
   opacity: 1;
 }
+
 .shuffle-drag-handle:hover {
   background: var(--pb-accent-dark) !important;
 }
+
 .shuffle-drag-handle:active {
   cursor: grabbing;
 }
@@ -4046,18 +4953,22 @@
      Re-enable events on the handle so it's hittable. */
   pointer-events: auto;
 }
+
 .pb-image-resize-handle[data-side="left"] {
   left: 0;
 }
+
 .pb-image-resize-handle[data-side="right"] {
   right: 0;
 }
+
 /* Shown only for the selected image — `pb-block-active` (our pagy-style block
    selection) or PM's native node selection on the figure. */
 .pb-image.pb-block-active .pb-image-resize-handle,
 .pb-image.ProseMirror-selectednode .pb-image-resize-handle {
   display: flex;
 }
+
 .pb-image-resize-handle::before {
   content: "";
   width: 2px;
@@ -4069,6 +4980,7 @@
   outline: 1px solid hsla(0, 0%, 100%, 0.75);
   transition: background-color 100ms ease;
 }
+
 .pb-image-resize-handle:hover::before {
   background-color: rgba(13, 21, 38, 0.75);
 }
@@ -4081,12 +4993,15 @@
 .pb-image--pinned {
   pointer-events: none;
 }
+
 .pb-image--pinned[data-linked="true"] {
   pointer-events: auto;
 }
+
 .ProseMirror[contenteditable="true"] .pb-image--pinned {
   pointer-events: auto;
 }
+
 /* Drag-to-position handle — covers the pinned image, shown only when selected
    (like the resize handles). Its native pointerdown writes pinX/pinY. */
 .pb-image-move-handle {
@@ -4098,6 +5013,7 @@
   touch-action: none;
   pointer-events: auto;
 }
+
 .pb-image--pinned.pb-block-active .pb-image-move-handle,
 .pb-image--pinned.ProseMirror-selectednode .pb-image-move-handle {
   display: block;
@@ -4130,6 +5046,7 @@
 .pb-image .pb-image-caption.pb-empty-block {
   display: none;
 }
+
 .pb-image.pb-block-active .pb-image-caption.pb-empty-block,
 .pb-image.ProseMirror-selectednode .pb-image-caption.pb-empty-block {
   display: block;
@@ -4153,6 +5070,7 @@
 .pb-block-active {
   position: relative;
 }
+
 /* Draw the ring on an overlay pseudo-element with its OWN 1px radius,
    not the element's box-shadow. `box-shadow` follows the element's
    border-radius, so on a pill button (`border-radius: 100px`) it would
@@ -4170,6 +5088,7 @@
   pointer-events: none;
   z-index: 2;
 }
+
 /* Cards and images clip their children to their rounded shape
    (`overflow: hidden` + radius), which shaves the corners off the
    square ring overlay. The rectangle is unachievable inside that clip,
@@ -4219,22 +5138,25 @@
   pointer-events: none;
   z-index: 2;
 }
+
 /* Round only where the ring meets the canvas's rounded clip — the page's first
    child's top corners, its last child's bottom corners. Keyed on `:first-child`
    / `:last-child` of `.pb-page` (not `:first-of-type`) so a header owns the top
    rounding and a footer the bottom, and an interior section never rounds. */
-.pb-page > .pb-section-active:first-child::after,
-.pb-canvas-wrap .pb-page > .pp-section:first-child:hover::after,
-.pb-canvas-wrap .pb-page > .pp-header:first-child:hover::after {
+.pb-page>.pb-section-active:first-child::after,
+.pb-canvas-wrap .pb-page>.pp-section:first-child:hover::after,
+.pb-canvas-wrap .pb-page>.pp-header:first-child:hover::after {
   border-top-left-radius: var(--pb-frame-radius);
   border-top-right-radius: var(--pb-frame-radius);
 }
-.pb-page > .pb-section-active:last-child::after,
-.pb-canvas-wrap .pb-page > .pp-section:last-child:hover::after,
-.pb-canvas-wrap .pb-page > .pp-footer:last-child:hover::after {
+
+.pb-page>.pb-section-active:last-child::after,
+.pb-canvas-wrap .pb-page>.pp-section:last-child:hover::after,
+.pb-canvas-wrap .pb-page>.pp-footer:last-child:hover::after {
   border-bottom-left-radius: var(--pb-frame-radius);
   border-bottom-right-radius: var(--pb-frame-radius);
 }
+
 /* …UNLESS a global master sits at that canvas edge. A doc-level header/footer
    lives OUTSIDE `.pb-page`, so the page's first/last section is no longer the
    topmost/bottommost thing in the frame — the master is, and it carries the
@@ -4243,14 +5165,16 @@
    AND shown (`:not(.pb-global-bar-hidden)` — globalBarPlugin hides it when the
    active page detaches/hides). Higher specificity than the rules above, so it
    wins without `!important`. */
-.pb-canvas-wrap .ProseMirror:has(> .pp-header:not(.pb-global-bar-hidden)) .pb-page > .pp-section:first-child::after {
+.pb-canvas-wrap .ProseMirror:has(> .pp-header:not(.pb-global-bar-hidden)) .pb-page>.pp-section:first-child::after {
   border-top-left-radius: 0;
   border-top-right-radius: 0;
 }
-.pb-canvas-wrap .ProseMirror:has(> .pp-footer:not(.pb-global-bar-hidden)) .pb-page > .pp-section:last-child::after {
+
+.pb-canvas-wrap .ProseMirror:has(> .pp-footer:not(.pb-global-bar-hidden)) .pb-page>.pp-section:last-child::after {
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
 }
+
 /* Drop the hover ring mid-drag: every chrome carries `data-dragging` while a
    shuffle drag is in flight, so this hides the hover ring on all of them —
    matching how the block hover ring and the chrome itself fade out during a
@@ -4272,32 +5196,37 @@
 /* Hidden when the active page detaches or hides the master (a `globalBarPlugin`
    node decoration) — so the master + an override never double up, and a hidden
    bar truly vanishes. */
-.pb-global-bar-hidden { display: none !important; }
+.pb-global-bar-hidden {
+  display: none !important;
+}
 
 /* Purple ring on the global bar itself (hover + active) — beats the blue
    section ring on specificity. */
-.pb-canvas-wrap .ProseMirror > .pp-header.pb-section-active::after,
-.pb-canvas-wrap .ProseMirror > .pp-footer.pb-section-active::after,
-.pb-canvas-wrap .ProseMirror > .pp-header:hover::after,
-.pb-canvas-wrap .ProseMirror > .pp-footer:hover::after {
+.pb-canvas-wrap .ProseMirror>.pp-header.pb-section-active::after,
+.pb-canvas-wrap .ProseMirror>.pp-footer.pb-section-active::after,
+.pb-canvas-wrap .ProseMirror>.pp-header:hover::after,
+.pb-canvas-wrap .ProseMirror>.pp-footer:hover::after {
   box-shadow: inset 0 0 0 2px var(--pb-accent-secondary);
 }
+
 /* Blocks inside a global bar are global too → purple hover/active ring. */
-.pb-canvas-wrap .ProseMirror > .pp-header .pb-block-hovered::after,
-.pb-canvas-wrap .ProseMirror > .pp-header .pb-block-active::after,
-.pb-canvas-wrap .ProseMirror > .pp-footer .pb-block-hovered::after,
-.pb-canvas-wrap .ProseMirror > .pp-footer .pb-block-active::after {
+.pb-canvas-wrap .ProseMirror>.pp-header .pb-block-hovered::after,
+.pb-canvas-wrap .ProseMirror>.pp-header .pb-block-active::after,
+.pb-canvas-wrap .ProseMirror>.pp-footer .pb-block-hovered::after,
+.pb-canvas-wrap .ProseMirror>.pp-footer .pb-block-active::after {
   box-shadow: inset 0 0 0 2px var(--pb-accent-secondary);
 }
+
 /* Round the global header's top / footer's bottom where they meet the canvas
    clip (they sit outside `.pb-page`, so the page-corner rules don't reach). */
-.pb-canvas-wrap .ProseMirror > .pp-header:first-child:hover::after,
-.pb-canvas-wrap .ProseMirror > .pp-header.pb-section-active:first-child::after {
+.pb-canvas-wrap .ProseMirror>.pp-header:first-child:hover::after,
+.pb-canvas-wrap .ProseMirror>.pp-header.pb-section-active:first-child::after {
   border-top-left-radius: var(--pb-frame-radius);
   border-top-right-radius: var(--pb-frame-radius);
 }
-.pb-canvas-wrap .ProseMirror > .pp-footer:last-child:hover::after,
-.pb-canvas-wrap .ProseMirror > .pp-footer.pb-section-active:last-child::after {
+
+.pb-canvas-wrap .ProseMirror>.pp-footer:last-child:hover::after,
+.pb-canvas-wrap .ProseMirror>.pp-footer.pb-section-active:last-child::after {
   border-bottom-left-radius: var(--pb-frame-radius);
   border-bottom-right-radius: var(--pb-frame-radius);
 }
@@ -4309,6 +5238,7 @@
   flex-direction: column;
   gap: 6px;
 }
+
 .pb-scope-note {
   margin: 0;
   font-size: 11px;
@@ -4316,12 +5246,14 @@
   color: var(--pb-text-muted, var(--pb-text));
   opacity: 0.7;
 }
+
 /* When the bar is Global, paint the active "Global" segment purple so the
    shared-chrome identity reads here too (matching the canvas ring). */
 .pb-scope[data-scope="global"] .pb-segmented-option[data-active] {
   color: #fff;
   background: var(--pb-accent-secondary);
 }
+
 /* "Make this the site-wide …" — the explicit promote action. */
 .pb-scope-promote {
   display: inline-flex;
@@ -4337,6 +5269,7 @@
   font-weight: 600;
   cursor: pointer;
 }
+
 .pb-scope-promote:hover {
   background: color-mix(in srgb, var(--pb-accent-secondary) 20%, transparent);
 }
@@ -4359,7 +5292,11 @@
   font-size: 12px;
   font-weight: 600;
 }
-.pb-global-ghost-label { opacity: 0.85; }
+
+.pb-global-ghost-label {
+  opacity: 0.85;
+}
+
 .pb-global-ghost-show {
   display: inline-flex;
   align-items: center;
@@ -4373,11 +5310,21 @@
   font-weight: 600;
   cursor: pointer;
 }
-.pb-global-ghost-show:hover { filter: brightness(1.06); }
+
+.pb-global-ghost-show:hover {
+  filter: brightness(1.06);
+}
 
 /* Layers panel: the global bar rows read purple, with a pin badge. */
-.pb-layer-row.-global { color: var(--pb-accent-secondary); }
-.pb-layer-global-pin { margin-left: auto; color: var(--pb-accent-secondary); flex: none; }
+.pb-layer-row.-global {
+  color: var(--pb-accent-secondary);
+}
+
+.pb-layer-global-pin {
+  margin-left: auto;
+  color: var(--pb-accent-secondary);
+  flex: none;
+}
 
 /* We draw our own selection ring above, so suppress ProseMirror's
    default atom-selection outline. It otherwise stacks a second outline
@@ -4407,6 +5354,7 @@
   opacity: 1;
   transition: opacity 200ms cubic-bezier(0.32, 0.72, 0, 1);
 }
+
 .pb-section-chrome[data-dragging] {
   opacity: 0;
 }
@@ -4430,6 +5378,7 @@
   font-weight: 500;
   box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.08);
 }
+
 .pb-add-block:hover,
 .pb-add-section:hover {
   background: var(--pb-bg);
@@ -4442,6 +5391,7 @@
   top: 18px;
   left: 24px;
 }
+
 .pb-add-section {
   left: 50%;
   /* Centering uses the standalone `translate` property (not
@@ -4450,10 +5400,18 @@
      pinned to center while it pops. */
   translate: -50%;
 }
+
 /* `before` on the first section sits just inside its top; `after` on the last
    section sits just inside its bottom (the append-at-end affordance). */
-.pb-add-section--before { top: 18px; }
-.pb-add-section--after { top: auto; bottom: 18px; }
+.pb-add-section--before {
+  top: 18px;
+}
+
+.pb-add-section--after {
+  top: auto;
+  bottom: 18px;
+}
+
 /* `before` on a 2nd+ section straddles the boundary with the previous
    section, centered in the gap between the two — one button per gap. */
 .pb-add-section--before.-boundary {
@@ -4496,6 +5454,7 @@
   pointer-events: auto;
   transition-duration: 200ms;
 }
+
 /* Header / footer bars reuse the same chrome (Add block + toolbar), so they
    reveal on the same hover / open-popover condition as a section. */
 .pp-header:hover .pb-add-block,
@@ -4511,6 +5470,7 @@
   pointer-events: auto;
   transition-duration: 200ms;
 }
+
 /* …but while a spacing handle is hovered or dragged, the chrome clears so the
    hatch + pill own the section, like pagy. `.pb-space:hover` is true only when
    the (sole interactive) dash handle is hovered, since the band itself is
@@ -4537,9 +5497,11 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  pointer-events: none; /* children re-enable when revealed */
+  pointer-events: none;
+  /* children re-enable when revealed */
   z-index: 6;
 }
+
 /* Inside the bar the pills are flow children, not absolutely placed. Each
    pill owns its reveal (fade + scale above) so it scales about its own
    center — fading/scaling the full-width bar instead would visibly slide
@@ -4564,6 +5526,7 @@
   border-radius: 10px;
   box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.08);
 }
+
 .pb-section-tool {
   width: 30px;
   height: 30px;
@@ -4578,10 +5541,12 @@
   padding: 0;
   font: inherit;
 }
+
 .pb-section-tool:hover {
   background: var(--pb-hover);
   color: var(--pb-text);
 }
+
 /* Destructive action — red icon on hover. */
 .pb-section-tool.-destructive:hover {
   background: rgba(239, 68, 68, 0.1);
@@ -4618,16 +5583,20 @@
   /* Below the Add-section button (z 6) so the button sits ON TOP of the hash. */
   z-index: 1;
 }
+
 .pb-space--top {
   top: 0;
 }
+
 .pb-space--bottom {
   bottom: 0;
 }
+
 /* Body-portaled margin band positions itself via fixed left/top/width/height. */
 .pb-space--margin {
   position: fixed;
 }
+
 /* The x-axis twin: a horizontal stack's child carries its leading margin on the
    LEFT, so the band sits in that left gutter — the handle becomes a vertical
    bar with an ew-resize cursor (the hatch + pill are orientation-agnostic). */
@@ -4636,7 +5605,11 @@
   height: 12px;
   cursor: ew-resize;
 }
-.pb-space--margin.-x .pb-space-handle::before { inset: -16px -8px; }
+
+.pb-space--margin.-x .pb-space-handle::before {
+  inset: -16px -8px;
+}
+
 /* Diagonal hatch — pagy's exact gradient + 7.07px tile. `background-clip:
    content-box` so the margin band's 1px bottom padding keeps the hatch off the
    block edge. Lights only when the dash (the band's only hot child, so `:hover`
@@ -4647,26 +5620,26 @@
   position: absolute;
   inset: 0;
   background-clip: content-box;
-  background-image: linear-gradient(
-    -45deg,
-    var(--pb-space-line) 10%,
-    transparent 10%,
-    transparent 50%,
-    var(--pb-space-line) 50%,
-    var(--pb-space-line) 60%,
-    transparent 60%,
-    transparent 100%
-  );
+  background-image: linear-gradient(-45deg,
+      var(--pb-space-line) 10%,
+      transparent 10%,
+      transparent 50%,
+      var(--pb-space-line) 50%,
+      var(--pb-space-line) 60%,
+      transparent 60%,
+      transparent 100%);
   background-size: 7.07px 7.07px;
   opacity: 0;
   transition: opacity 150ms ease;
 }
+
 .pb-space:hover::before,
 .pb-space.-dragging::before,
 /* Symmetric padding: light the mirror band's hatch too while dragging. */
 .pb-space.-mirror::before {
   opacity: 1;
 }
+
 /* The dash handle — pagy's 12×1px accent bar with a white outline; ns-resize,
    with a generous invisible hit area (taller for the `-section` variant) so a
    0px band stays grabbable. ALWAYS visible (a persistent hash, per the design),
@@ -4690,20 +5663,24 @@
   transition: opacity 150ms ease;
   z-index: 1;
 }
+
 .pb-space-handle::before {
   content: "";
   display: block;
   position: absolute;
   inset: -8px -16px;
 }
+
 .pb-space-handle.-section::before {
   inset: -24px -16px;
 }
+
 .pb-space:hover .pb-space-handle,
 .pb-space.-dragging .pb-space-handle,
 .pb-space.-mirror .pb-space-handle {
   opacity: 1;
 }
+
 /* The px pill — accent fill, white text, fully rounded; absolutely placed just
    right of the band center (left:50% + margin-left), vertically centered by the
    flex `align-items`. Hidden until the dash (its previous sibling) or the pill
@@ -4730,13 +5707,16 @@
   transition: opacity 150ms ease;
   z-index: 9;
 }
-.pb-space-handle:hover + .pb-space-value,
+
+.pb-space-handle:hover+.pb-space-value,
 .pb-space.-dragging .pb-space-value {
   opacity: 1;
 }
+
 .pb-space-value:hover {
   opacity: 1;
 }
+
 /* Reset — tucked just past the pill's right edge, interactive only on pill
    hover (pagy shows the px alone until you reach for the reset). */
 .pb-space-reset {
@@ -4759,6 +5739,7 @@
   opacity: 0;
   transition: opacity 120ms ease;
 }
+
 .pb-space-value:hover .pb-space-reset {
   pointer-events: all;
   opacity: 1;
@@ -4773,6 +5754,7 @@
 .pb-text-toolbar-anchor {
   z-index: 70;
 }
+
 .pb-text-toolbar {
   display: inline-flex;
   align-items: center;
@@ -4790,12 +5772,14 @@
   transition-duration: 400ms;
   transition-timing-function: cubic-bezier(0.25, 0.25, 0, 1.2);
 }
+
 .pb-text-toolbar[data-open] {
   opacity: 1;
   scale: 1;
   pointer-events: auto;
   transition-duration: 200ms;
 }
+
 .pb-text-tool {
   height: 28px;
   min-width: 28px;
@@ -4814,16 +5798,20 @@
   white-space: nowrap;
   cursor: pointer;
 }
+
 .pb-text-tool:hover,
 .pb-text-tool[data-state="open"] {
   background: var(--pb-hover);
 }
+
 .pb-text-tool[data-active] {
   color: var(--pb-accent);
 }
+
 .pb-text-tool.-bold {
   font-weight: 700;
 }
+
 /* Language dropdown trigger — the Translate glyph plus, when a language is
    tagged, its uppercased code (e.g. "ES"). */
 .pb-text-tool-lang {
@@ -4831,17 +5819,20 @@
   align-items: center;
   gap: 4px;
 }
+
 .pb-text-tool-lang-code {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
+
 .pb-text-toolbar-separator {
   width: 1px;
   align-self: stretch;
   margin: 5px 4px;
   background: var(--pb-border);
 }
+
 /* Theme-color swatch — used in the trigger and the menu items. The
    fill is set inline (a `var(--color-*)`), resolved by the `site`
    class on the swatch itself. */
@@ -4852,6 +5843,7 @@
   flex: none;
   box-shadow: inset 0 0 0 1px var(--pb-border-strong);
 }
+
 /* Swatch + label cluster inside a type-menu item (the item itself is
    space-between so the checkmark stays right-aligned). */
 .pb-type-menu-item-main {
@@ -4876,11 +5868,13 @@
   box-shadow: var(--pb-panel-shadow);
   font-family: var(--pb-font);
 }
+
 .pb-link-popover-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
+
 .pb-link-popover-title {
   font-size: 14px;
   font-weight: 600;
@@ -4905,6 +5899,7 @@
   font-family: var(--pb-font);
   animation: pp-tooltip-in 0.08s ease-out;
 }
+
 .pb-tooltip-edit-input {
   width: 210px;
   min-height: 1.3em;
@@ -4923,9 +5918,11 @@
   font-weight: 450;
   line-height: 1.3;
 }
+
 .pb-tooltip-edit-input::placeholder {
   color: rgba(243, 243, 238, 0.45);
 }
+
 .pb-tooltip-edit-remove {
   flex: none;
   display: inline-flex;
@@ -4941,6 +5938,7 @@
   color: rgba(243, 243, 238, 0.6);
   cursor: pointer;
 }
+
 .pb-tooltip-edit-remove:hover {
   background: rgba(255, 255, 255, 0.12);
   color: #f3f3ee;
@@ -4965,6 +5963,7 @@
   user-select: none;
   animation: pp-tooltip-in 0.08s ease-out;
 }
+
 .pp-tooltip-kbd {
   display: inline-flex;
   align-items: center;
@@ -4975,11 +5974,13 @@
   border-radius: 3px;
   padding: 2px 5px;
 }
+
 @keyframes pp-tooltip-in {
   from {
     opacity: 0;
     transform: translateY(-2px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -5001,6 +6002,7 @@
   overflow: hidden;
   font-family: var(--pb-font);
 }
+
 .pb-block-settings-header {
   display: flex;
   align-items: center;
@@ -5008,11 +6010,13 @@
   padding: 10px 12px;
   border-bottom: 1px solid var(--pb-border);
 }
+
 .pb-block-settings-title {
   font-size: 15px;
   font-weight: 600;
   color: var(--pb-text);
 }
+
 /* Title-as-type-converter trigger (text blocks). Reads like the title
    but is a clickable button with a caret. */
 .pb-block-settings-type {
@@ -5030,9 +6034,11 @@
   cursor: pointer;
   border-radius: 6px;
 }
+
 .pb-block-settings-type:hover {
   color: var(--pb-accent-dark);
 }
+
 .pb-block-settings-type svg {
   color: var(--pb-text-soft);
 }
@@ -5047,6 +6053,7 @@
   box-shadow: var(--pb-panel-shadow);
   z-index: 60;
 }
+
 .pb-type-menu-item {
   display: flex;
   align-items: center;
@@ -5060,9 +6067,11 @@
   outline: none;
   user-select: none;
 }
+
 .pb-type-menu-item[data-highlighted] {
   background: var(--pb-bg);
 }
+
 .pb-type-menu-item[data-active] {
   color: var(--pb-accent-dark);
   font-weight: 600;
@@ -5079,9 +6088,11 @@
   box-shadow: var(--pb-panel-shadow);
   z-index: 70;
 }
+
 .pb-context-menu.-sub {
   min-width: 150px;
 }
+
 /* Items are Radix DropdownMenu.Item divs — hover/keyboard highlight is
    `data-highlighted`, disabled is `data-disabled` (not :hover/:disabled). */
 .pb-context-menu-item {
@@ -5102,27 +6113,34 @@
   outline: none;
   user-select: none;
 }
+
 .pb-context-menu-item[data-highlighted] {
   background: var(--pb-bg);
 }
+
 .pb-context-menu-item[data-disabled] {
   color: var(--pb-text-soft);
   cursor: default;
   opacity: 0.6;
 }
+
 .pb-context-menu-item[data-active] {
   font-weight: 600;
 }
+
 .pb-context-menu-item.-destructive[data-highlighted] {
   background: rgba(239, 68, 68, 0.08);
   color: var(--pb-danger);
 }
+
 .pb-context-menu-label {
   flex: 1;
 }
+
 .pb-context-menu-caret {
   color: var(--pb-text-soft);
 }
+
 /* Keyboard-shortcut hint, right-aligned after the flexible label. */
 .pb-context-menu-shortcut {
   margin-left: 16px;
@@ -5131,18 +6149,22 @@
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
+
 .pb-context-menu-item[data-disabled] .pb-context-menu-shortcut {
   color: inherit;
 }
+
 .pb-context-menu-separator {
   height: 1px;
   background: var(--pb-border);
   margin: 5px 4px;
 }
+
 .pb-block-settings-actions {
   display: inline-flex;
   gap: 2px;
 }
+
 .pb-block-settings-icon {
   width: 26px;
   height: 26px;
@@ -5155,10 +6177,12 @@
   color: var(--pb-text-soft);
   cursor: pointer;
 }
+
 .pb-block-settings-icon:hover {
   background: var(--pb-hover);
   color: var(--pb-text);
 }
+
 .pb-block-settings-body {
   padding: 12px;
   overflow-y: auto;
@@ -5173,6 +6197,7 @@
   flex-direction: column;
   gap: 6px;
 }
+
 .pb-segmented {
   display: inline-flex;
   width: 100%;
@@ -5181,6 +6206,7 @@
   padding: 2px;
   gap: 2px;
 }
+
 .pb-segmented-option {
   flex: 1;
   background: transparent;
@@ -5192,6 +6218,7 @@
   color: var(--pb-text-soft);
   cursor: pointer;
 }
+
 .pb-segmented-option[data-active] {
   background: var(--pb-surface-raised);
   color: var(--pb-text);
@@ -5211,11 +6238,13 @@
   flex-direction: column;
   gap: 8px;
 }
+
 .pb-spacing-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
+
 .pb-spacing-add {
   display: inline-flex;
   align-items: center;
@@ -5228,10 +6257,12 @@
   color: var(--pb-text-soft);
   cursor: pointer;
 }
+
 .pb-spacing-add:hover {
   background: var(--pb-surface-raised);
   color: var(--pb-text);
 }
+
 /* The scrub row — an input-like track holding grip · value · unit · presets · ✕. */
 .pb-scrub {
   display: flex;
@@ -5241,6 +6272,7 @@
   border-radius: 8px;
   padding: 2px 4px;
 }
+
 .pb-scrub-grip {
   display: inline-flex;
   align-items: center;
@@ -5256,13 +6288,16 @@
   cursor: ns-resize;
   touch-action: none;
 }
+
 .pb-scrub-grip.-x {
   cursor: ew-resize;
 }
+
 .pb-scrub-grip:hover {
   background: var(--pb-surface-raised);
   color: var(--pb-text);
 }
+
 .pb-scrub-value {
   flex: 1;
   min-width: 0;
@@ -5275,11 +6310,13 @@
   color: var(--pb-text);
   padding: 4px 2px;
 }
+
 .pb-scrub-unit {
   flex-shrink: 0;
   font-size: 12px;
   color: var(--pb-text-soft);
 }
+
 .pb-scrub-caret,
 .pb-scrub-remove {
   display: inline-flex;
@@ -5294,11 +6331,13 @@
   color: var(--pb-text-soft);
   cursor: pointer;
 }
+
 .pb-scrub-caret:hover,
 .pb-scrub-remove:hover {
   background: var(--pb-surface-raised);
   color: var(--pb-text);
 }
+
 .pb-scrub-menu {
   background: var(--pb-surface);
   border: 1px solid var(--pb-border);
@@ -5310,6 +6349,7 @@
   min-width: 96px;
   z-index: 1000;
 }
+
 .pb-scrub-menu-item {
   display: flex;
   align-items: center;
@@ -5320,9 +6360,11 @@
   cursor: pointer;
   outline: 0;
 }
+
 .pb-scrub-menu-item[data-highlighted] {
   background: var(--pb-hover);
 }
+
 .pb-scrub-menu-item[data-active] {
   color: var(--pb-accent);
   font-weight: 600;
@@ -5354,11 +6396,13 @@
   flex-direction: column;
   gap: 8px;
 }
+
 .pb-attr-row {
   display: flex;
   align-items: center;
   gap: 8px;
 }
+
 /* The picker fills the row, ✕ sits at the end. */
 .pb-attr-control {
   flex: 1;
@@ -5367,10 +6411,12 @@
   align-items: center;
   gap: 6px;
 }
+
 .pb-attr-control .pb-select {
   flex: 1;
   min-width: 0;
 }
+
 /* Static unit suffix after a number input (e.g. the width clamps' "px"); the
    input keeps the row, the unit sits between it and the ✕. */
 .pb-attr-control .pb-input-unit {
@@ -5388,11 +6434,13 @@
   flex-direction: column;
   gap: 8px;
 }
+
 .pb-opacity-row {
   display: flex;
   align-items: center;
   gap: 8px;
 }
+
 /* An input-like track holding value · slider · ✕. */
 .pb-opacity {
   flex: 1;
@@ -5404,11 +6452,13 @@
   border-radius: 8px;
   padding: 2px 4px;
 }
+
 .pb-opacity-value {
   flex: 0 0 auto;
   width: 34px;
   text-align: center;
 }
+
 /* Custom slider (a div, not <input type=range>) so a drag survives the doc
    re-render each move triggers — see OpacitySlider. */
 .pb-opacity-slider {
@@ -5420,6 +6470,7 @@
   touch-action: none;
   outline: 0;
 }
+
 /* The 4px track, vertically centered. */
 .pb-opacity-slider::before {
   content: "";
@@ -5432,6 +6483,7 @@
   border-radius: 2px;
   background: var(--pb-border);
 }
+
 .pb-opacity-fill {
   position: absolute;
   left: 0;
@@ -5441,6 +6493,7 @@
   border-radius: 2px;
   background: var(--pb-text-soft);
 }
+
 .pb-opacity-thumb {
   position: absolute;
   top: 50%;
@@ -5451,6 +6504,7 @@
   transform: translate(-50%, -50%);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
+
 .pb-opacity-slider:focus-visible .pb-opacity-thumb {
   outline: 2px solid var(--pb-accent);
   outline-offset: 1px;
@@ -5464,6 +6518,7 @@
   width: 100%;
   gap: 8px;
 }
+
 .pb-type-picker-option {
   /* `1 1 0` + `min-width: 0` → three exactly-equal thirds regardless of each
      preview's intrinsic width (filled pill is wider than the ghost label). */
@@ -5477,14 +6532,18 @@
   border: 2px solid transparent;
   border-radius: 14px;
   cursor: pointer;
-  outline: none; /* the dark active border below is the indicator, not the UA ring */
+  outline: none;
+  /* the dark active border below is the indicator, not the UA ring */
 }
+
 .pb-type-picker-option[data-active] {
   background: var(--pb-surface-raised);
   border-color: var(--pb-text);
 }
+
 .pb-button-type-preview {
-  pointer-events: none; /* the surrounding card owns the click */
+  pointer-events: none;
+  /* the surrounding card owns the click */
   padding: 7px 14px;
   font-size: 12px;
   line-height: 1;
@@ -5497,12 +6556,14 @@
   --pp-btn-color: var(--pb-text);
   --pp-btn-on: var(--pb-surface-raised);
 }
+
 /* Outline's base rule fills with `--color-background` (white outside `.site`);
    on the dark panel that's a white pill with light chrome-text — drop the fill
    so it reads as pagy's outline: just the chrome hairline + label. */
 .pb-button-type-preview.pp-button--secondary {
   background: transparent;
 }
+
 .pb-text-input {
   width: 100%;
   /* No global border-box reset in pitter-patter (see note at top) —
@@ -5517,21 +6578,26 @@
   color: var(--pb-text);
   outline: none;
 }
+
 .pb-text-input:focus {
   border-color: var(--pb-accent);
 }
+
 /* Soft validation (section ID field): flag, don't block. */
 .pb-text-input[data-invalid],
 .pb-text-input[data-invalid]:focus {
   border-color: var(--pb-danger);
 }
+
 .pb-field-hint[data-invalid] {
   color: var(--pb-danger);
 }
+
 .pb-color-swatches {
   display: inline-flex;
   gap: 8px;
 }
+
 .pb-color-swatch {
   display: inline-flex;
   align-items: center;
@@ -5543,10 +6609,12 @@
   cursor: pointer;
   padding: 0;
 }
+
 .pb-color-swatch[data-active] {
   outline: 2px solid var(--pb-text);
   outline-offset: 2px;
 }
+
 /* Ineligible for the current style (outline/ghost can't use a near-background
    hue): muted, non-interactive, with a small X — pagy's thoughtful cue. */
 .pb-color-swatch[data-ineligible] {
@@ -5562,6 +6630,7 @@
   display: flex;
   gap: 8px;
 }
+
 .pb-theme-swatch {
   width: 40px;
   height: 40px;
@@ -5578,6 +6647,7 @@
   border: 1px solid var(--pb-border);
   cursor: pointer;
 }
+
 .pb-theme-swatch[data-active] {
   outline: 2px solid var(--pb-text);
   outline-offset: 2px;
@@ -5612,8 +6682,7 @@
        fixed edge tracks give phone margins while section backgrounds (which
        span 1/15) still bleed to the frame edge. */
     --pb-grid-tracks:
-      var(--pb-mobile-gutter, 20px) repeat(12, minmax(0, 1fr))
-      var(--pb-mobile-gutter, 20px);
+      var(--pb-mobile-gutter, 20px) repeat(12, minmax(0, 1fr)) var(--pb-mobile-gutter, 20px);
     /* The 40px column-gaps (×13 ≈ 520px) alone overflow a 430px frame. */
     --shuffle-gutter-width: 0px;
     /* Rows stack instead of sitting side by side. */
@@ -5654,13 +6723,17 @@
   .container.-horizontal {
     flex-direction: column;
   }
-  .container.-horizontal > .shuffle-block {
+
+  .container.-horizontal>.shuffle-block {
     margin-left: 0;
     margin-top: var(--pp-mt, 16px);
     /* Back to full-column width, like any vertical stack child. */
     width: 100%;
   }
-  .container.-horizontal > .shuffle-block:first-child { margin-top: 0; }
+
+  .container.-horizontal>.shuffle-block:first-child {
+    margin-top: 0;
+  }
 
   /* ── Header collapse (editor + runtime) ───────────────────────────────────
      On phones the header reads as a brand + burger bar instead of the inline
@@ -5671,14 +6744,16 @@
          `.pp-header-mobile` dropdown (rendered by `SiteHeader`) — tap to open.
        • editor (`[contenteditable]`): a non-interactive burger GLYPH below — the
          PM contentDOM can't host a foreign button, and editing is a desktop job. */
-  .pp-header > .row {
+  .pp-header>.row {
     /* room on the right for the burger (real button or glyph) */
     padding-right: 44px;
   }
+
   /* Hide the inline nav (stacks + CTA buttons); the brand heading/text stays. */
-  .pp-header > .row :is(.container, .pp-button) {
+  .pp-header>.row :is(.container, .pp-button) {
     display: none;
   }
+
   /* Editor-only burger glyph — two bars, matching the runtime button. The
      editor header carries `contenteditable="true"` (HeaderNodeView); the runtime
      header never does, so this stays out of the published bar. */
@@ -5695,6 +6770,7 @@
     transform: translateY(calc(-50% - 3px));
     pointer-events: none;
   }
+
   .pb-site .pp-header-burger {
     display: flex;
     flex-direction: column;
@@ -5714,6 +6790,7 @@
     cursor: pointer;
     z-index: 5;
   }
+
   .pb-site .pp-header-burger-line {
     display: block;
     width: 100%;
@@ -5722,13 +6799,16 @@
     background: currentColor;
     transition: transform 200ms var(--pb-easing, ease), opacity 200ms;
   }
+
   /* burger → X when open */
   .pb-site .pp-header[data-open] .pp-header-burger-line:first-child {
     transform: translateY(4px) rotate(45deg);
   }
+
   .pb-site .pp-header[data-open] .pp-header-burger-line:last-child {
     transform: translateY(-4px) rotate(-45deg);
   }
+
   /* Dropdown — absolute so opening it doesn't grow the bar (the burger stays
      centered on the collapsed bar). Inherits the bar's solid background. */
   .pb-site .pp-header-mobile {
@@ -5743,13 +6823,20 @@
     box-shadow: 0 14px 28px rgb(0 0 0 / 12%);
     z-index: 4;
   }
+
   .pb-site .pp-header[data-open] .pp-header-mobile {
     display: flex;
   }
+
   /* It's a nav list: the brand already lives in the bar, so drop any duplicated
      heading and let the links/CTAs fill the width. */
-  .pb-site .pp-header-mobile :is(h1, h2, h3, h4) { display: none; }
-  .pb-site .pp-header-mobile .pp-button { width: 100%; }
+  .pb-site .pp-header-mobile :is(h1, h2, h3, h4) {
+    display: none;
+  }
+
+  .pb-site .pp-header-mobile .pp-button {
+    width: 100%;
+  }
 }
 
 /* ───────────────────────────────────────── Add-a-section modal
@@ -5768,9 +6855,15 @@
   justify-content: center;
   animation: pb-fade-in var(--pb-duration-short, 120ms) var(--pb-easing, ease);
 }
+
 @keyframes pb-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .pb-section-modal {
@@ -5792,9 +6885,17 @@
   color: var(--pb-text);
   animation: pb-modal-rise var(--pb-duration, 180ms) var(--pb-easing, ease);
 }
+
 @keyframes pb-modal-rise {
-  from { transform: translateY(8px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .pb-section-modal-title {
@@ -5820,12 +6921,14 @@
   padding: 0 16px 28px 40px;
   min-height: 0;
 }
+
 .pb-section-nav {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
 }
+
 .pb-section-nav-item {
   appearance: none;
   border: 0;
@@ -5838,11 +6941,16 @@
   transition: color var(--pb-duration-short, 120ms) ease;
   text-align: left;
 }
-.pb-section-nav-item:hover { color: var(--pb-text); }
+
+.pb-section-nav-item:hover {
+  color: var(--pb-text);
+}
+
 .pb-section-nav-item.-active {
   color: var(--pb-text);
   font-weight: 600;
 }
+
 .pb-section-nav-label {
   margin: 16px 0 6px;
   font-size: 11px;
@@ -5852,6 +6960,7 @@
   color: var(--pb-text-soft);
   opacity: 0.7;
 }
+
 .pb-section-blank-btn {
   margin-top: auto;
   appearance: none;
@@ -5866,7 +6975,10 @@
   cursor: pointer;
   transition: background var(--pb-duration-short, 120ms) ease;
 }
-.pb-section-blank-btn:hover { background: var(--pb-bg); }
+
+.pb-section-blank-btn:hover {
+  background: var(--pb-bg);
+}
 
 /* Preview grid */
 .pb-section-modal-content {
@@ -5874,6 +6986,7 @@
   flex: 1;
   min-width: 0;
 }
+
 /* Scroll-shadow at the top edge of the list (pagy's `.block-picker_shadow`). */
 .pb-section-modal-shadow {
   position: absolute;
@@ -5887,7 +7000,10 @@
   opacity: 0;
   transition: opacity var(--pb-duration-short, 120ms) ease;
 }
-.pb-section-modal-shadow.-active { opacity: 1; }
+
+.pb-section-modal-shadow.-active {
+  opacity: 1;
+}
 
 .pb-section-modal-list {
   height: 100%;
@@ -5897,6 +7013,7 @@
   flex-direction: column;
   gap: 20px;
 }
+
 .pb-section-modal-empty {
   margin: 0;
   padding: 96px 0;
@@ -5924,11 +7041,15 @@
     border-color var(--pb-duration-short, 120ms) ease,
     transform var(--pb-duration-short, 120ms) ease;
 }
+
 .pb-section-card:hover {
   border-color: var(--pb-accent, #62bfad);
   box-shadow: 0 0 0 2px var(--pb-accent, #62bfad);
 }
-.pb-section-card:active { transform: translateY(1px); }
+
+.pb-section-card:active {
+  transform: translateY(1px);
+}
 
 /* The composed-at-DESIGN_WIDTH, scaled-down render. Non-interactive: the
    whole card is the click target. */
@@ -5936,6 +7057,7 @@
   pointer-events: none;
   user-select: none;
 }
+
 /* Undo the editor canvas's fill-height + internal scroll so the chain sizes
    to the section's natural height (what we measure to set the card height). */
 .pb-section-card-stage .pb-site,
@@ -5960,6 +7082,7 @@
   overflow-y: auto;
   user-select: none;
 }
+
 .pb-layers-empty {
   margin-top: 16px;
   color: var(--pb-text-soft);
@@ -5978,23 +7101,28 @@
   color: var(--pb-text-soft);
   cursor: default;
 }
+
 .pb-layer-row:hover {
   background: var(--pb-hover);
 }
+
 .pb-layer-row.-active,
 .pb-layer-row.-selected {
   background: var(--pb-accent-line);
 }
+
 .pb-layer-row.-active .pb-layer-label,
 .pb-layer-row.-selected .pb-layer-label,
-.pb-layer-row.-active > svg,
-.pb-layer-row.-selected > svg {
+.pb-layer-row.-active>svg,
+.pb-layer-row.-selected>svg {
   color: var(--pb-text);
 }
+
 /* The in-place row while its clone rides the cursor in the DragOverlay. */
 .pb-layer-row.-dragging {
   opacity: 0.4;
 }
+
 /* The lifted clone. */
 .pb-layer-row.-overlay {
   background: var(--pb-surface);
@@ -6003,7 +7131,7 @@
   color: var(--pb-text);
 }
 
-.pb-layer-row > svg {
+.pb-layer-row>svg {
   flex: none;
   color: var(--pb-text-soft);
 }
@@ -6022,17 +7150,21 @@
   cursor: pointer;
   border-radius: 3px;
 }
+
 .pb-layer-caret:hover {
   color: var(--pb-text);
   background: var(--pb-hover-strong);
 }
+
 .pb-layer-caret.-leaf {
   cursor: default;
   pointer-events: none;
 }
+
 .pb-layer-caret svg {
   transition: transform 120ms ease;
 }
+
 /* Expanded (not collapsed) → caret points down. */
 .pb-layer-caret:not([data-collapsed]) svg {
   transform: rotate(90deg);
@@ -6047,6 +7179,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 /* Auto-derived label (reflecting the node's content, no custom name) — muted,
    so an explicit name reads as solid and "named". A selected/active row still
    wins (its rule is more specific), staying readable while highlighted. */
@@ -6078,6 +7211,7 @@
   padding-right: 8px;
   padding-left: calc(6px + var(--pb-layer-depth, 0) * 14px);
 }
+
 .pb-layer-dropline-bar {
   position: relative;
   flex: 1;
@@ -6085,6 +7219,7 @@
   border-radius: 2px;
   background: var(--pb-accent);
 }
+
 .pb-layer-dropline-bar::before {
   content: "";
   position: absolute;
@@ -6096,6 +7231,7 @@
   background: var(--pb-accent);
   transform: translateY(-50%);
 }
+
 .pb-layer-dropline.-invalid .pb-layer-dropline-bar,
 .pb-layer-dropline.-invalid .pb-layer-dropline-bar::before {
   background: var(--pb-danger);
@@ -6105,6 +7241,7 @@
   background: var(--pb-accent-line);
   box-shadow: inset 0 0 0 1px var(--pb-accent);
 }
+
 .pb-layer-row.-drop-into.-invalid {
   background: color-mix(in srgb, var(--pb-danger) 14%, transparent);
   box-shadow: inset 0 0 0 1px var(--pb-danger);
@@ -6124,6 +7261,7 @@
   background: var(--pb-surface);
   color: var(--pb-text-soft);
 }
+
 .pb-unsplash-search input {
   flex: 1;
   min-width: 0;
@@ -6134,11 +7272,13 @@
   color: var(--pb-text);
   outline: none;
 }
+
 .pb-unsplash-colors {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
+
 .pb-unsplash-color {
   width: 20px;
   height: 20px;
@@ -6148,32 +7288,35 @@
   background: var(--pb-surface);
   cursor: pointer;
 }
+
 /* "Any" reads as a no-filter chip — a diagonal slash over the surface. */
 .pb-unsplash-color[data-any] {
   background:
-    linear-gradient(
-      to top left,
+    linear-gradient(to top left,
       transparent calc(50% - 1px),
       var(--pb-text-soft) calc(50% - 1px),
       var(--pb-text-soft) calc(50% + 1px),
-      transparent calc(50% + 1px)
-    );
+      transparent calc(50% + 1px));
 }
+
 .pb-unsplash-color[data-active] {
   outline: 2px solid var(--pb-accent);
   outline-offset: 1px;
   border-color: var(--pb-accent);
 }
+
 .pb-unsplash-hint {
   margin: 12px 0 6px;
   font-size: 12px;
   color: var(--pb-text-soft);
 }
+
 .pb-unsplash-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
 }
+
 .pb-unsplash-status {
   grid-column: 1 / -1;
   padding: 24px 8px;
@@ -6181,6 +7324,7 @@
   font-size: 13px;
   color: var(--pb-text-soft);
 }
+
 .pb-unsplash-thumb {
   position: relative;
   display: block;
@@ -6192,13 +7336,16 @@
   cursor: pointer;
   aspect-ratio: 1 / 1;
 }
+
 /* Browse mode: thumbs are draggable into the canvas (shuffle inflate). */
 .pb-unsplash-thumb[data-shuffle-inflatable] {
   cursor: grab;
 }
+
 .pb-unsplash-thumb[data-shuffle-inflatable]:active {
   cursor: grabbing;
 }
+
 .pb-unsplash-thumb img {
   width: 100%;
   height: 100%;
@@ -6206,10 +7353,12 @@
   display: block;
   pointer-events: none;
 }
+
 .pb-unsplash-thumb:hover {
   outline: 2px solid var(--pb-accent);
   outline-offset: -2px;
 }
+
 /* Photographer credit — required attribution, surfaced on hover so it doesn't
    clutter the grid. The link stays clickable (stops the thumb's onClick). */
 .pb-unsplash-credit {
@@ -6225,19 +7374,27 @@
   opacity: 0;
   transition: opacity 0.12s ease;
 }
+
 .pb-unsplash-thumb:hover .pb-unsplash-credit {
   opacity: 1;
 }
+
 .pb-unsplash-credit a {
   color: #fff;
   text-decoration: underline;
 }
+
 .pb-unsplash-footer {
   margin-top: 12px;
   font-size: 12px;
   color: var(--pb-text-soft);
 }
+
 .pb-unsplash-footer a {
   color: var(--pb-text-soft);
   text-decoration: underline;
+}
+
+.shuffle-clone {
+  background-color: white;
 }
