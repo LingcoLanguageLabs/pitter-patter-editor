@@ -77,7 +77,8 @@
     "vitest": "^4.1.9"
   },
   "resolutions": {
-    "prosemirror-view": "1.42.3"
+    "prosemirror-view": "1.42.3",
+    "animejs": "patch:animejs@npm%3A4.5.0#~/.yarn/patches/animejs-npm-4.5.0-e08afd3c9b.patch"
   },
   "dependenciesMeta": {
     "@handlewithcare/react-prosemirror@3.0.5": {

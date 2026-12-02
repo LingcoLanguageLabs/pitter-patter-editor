@@ -2502,7 +2502,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"animejs@npm:^4.3.6":
+"animejs@npm:4.5.0":
   version: 4.5.0
   resolution: "animejs@npm:4.5.0"
   peerDependencies:
@@ -2514,6 +2514,21 @@ __metadata:
     three:
       optional: true
   checksum: 10c0/2e8c282bb5a7f6c7303ff113822e742d38c426e93046527598b3372630600a295dca47537db513eb32daba4d81a6b77996935826cea10d1e6b441da78598431e
+  languageName: node
+  linkType: hard
+
+"animejs@patch:animejs@npm%3A4.5.0#~/.yarn/patches/animejs-npm-4.5.0-e08afd3c9b.patch":
+  version: 4.5.0
+  resolution: "animejs@patch:animejs@npm%3A4.5.0#~/.yarn/patches/animejs-npm-4.5.0-e08afd3c9b.patch::version=4.5.0&hash=dfe990"
+  peerDependencies:
+    "@types/three": ">=0.150.0"
+    three: ">=0.150.0"
+  peerDependenciesMeta:
+    "@types/three":
+      optional: true
+    three:
+      optional: true
+  checksum: 10c0/dd8da608804e32d038a8153e1be15b60fbb2f41026dc864dcae08e9e3a4a51b8cdd86814a2c96ef367ddadda72049cec6d5e72c57d41e84110f3ee6de7e85da4
   languageName: node
   linkType: hard
 

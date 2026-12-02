@@ -1,0 +1,106 @@
+diff --git a/dist/modules/layout/layout.cjs b/dist/modules/layout/layout.cjs
+index e15a3d0f5be2039504c147f5b3ce90ad25949ce0..abedda89cbcc1d276c948e10f3ef4e4b1d919167 100644
+--- a/dist/modules/layout/layout.cjs
++++ b/dist/modules/layout/layout.cjs
+@@ -324,6 +324,18 @@ const createNode = ($el, parentNode, state, recycledNode) => {
+  * @param {Boolean} skipMeasurements
+  * @return {LayoutNode}
+  */
++// A node whose ancestor was skipped because it is inlined must not be pinned either:
++// the ancestor is reflowed with its text, so pinning a descendant double-animates it and
++// removes it from the ancestor's baseline participation.
++const isInlinedSubtree = (node) => {
++  let n = node && node.parentNode;
++  while (n) {
++    if (n.isInlined) return true;
++    n = n.parentNode;
++  }
++  return false;
++};
++
+ const recordNodeState = (node, $measure, computedStyle, skipMeasurements) => {
+   const $el = node.$el;
+   const root = node.layout.root;
+@@ -1385,6 +1397,8 @@ class AutoLayout {
+         const oldNode = oldState.nodes.get(id);
+         const newNode = newState.nodes.get(id);
+         const oldNodeState = oldNode.properties;
++        // Children of an inlined element ride on the parent's text reflow
++        if (isInlinedSubtree(newNode)) continue;
+ 
+         // muteNodeTransition(newNode);
+ 
+@@ -1436,17 +1450,17 @@ class AutoLayout {
+         const animatedProps = {
+           composition: 'none',
+         };
+-        if (oldNodeState.width !== newNodeState.width) {
++        if (!isInlinedSubtree(newNode) && oldNodeState.width !== newNodeState.width) {
+           animatedProps.width = [oldNodeState.width, newNodeState.width];
+           nodeHasChanged = true;
+         }
+-        if (oldNodeState.height !== newNodeState.height) {
++        if (!isInlinedSubtree(newNode) && oldNodeState.height !== newNodeState.height) {
+           animatedProps.height = [oldNodeState.height, newNodeState.height];
+           nodeHasChanged = true;
+         }
+         // If the node has transforms we handle the translate animation in waapi otherwise translate and other transforms can be out of sync
+         // And we don't animate the position of inlined elements
+-        if (!newNode.hasTransform && !newNode.isInlined) {
++        if (!newNode.hasTransform && !newNode.isInlined && !isInlinedSubtree(newNode)) {
+           animatedProps.translate = [`${oldNodeState.x}px ${oldNodeState.y}px`, `${newNodeState.x}px ${newNodeState.y}px`];
+           nodeHasChanged = true;
+         }
+diff --git a/dist/modules/layout/layout.js b/dist/modules/layout/layout.js
+index 832a637f3ea75406bfce0090264c868939470f9d..88813a45973a1d7b39a39b16540350297dcdfb7c 100644
+--- a/dist/modules/layout/layout.js
++++ b/dist/modules/layout/layout.js
+@@ -322,6 +322,18 @@ const createNode = ($el, parentNode, state, recycledNode) => {
+  * @param {Boolean} skipMeasurements
+  * @return {LayoutNode}
+  */
++// A node whose ancestor was skipped because it is inlined must not be pinned either:
++// the ancestor is reflowed with its text, so pinning a descendant double-animates it and
++// removes it from the ancestor's baseline participation.
++const isInlinedSubtree = (node) => {
++  let n = node && node.parentNode;
++  while (n) {
++    if (n.isInlined) return true;
++    n = n.parentNode;
++  }
++  return false;
++};
++
+ const recordNodeState = (node, $measure, computedStyle, skipMeasurements) => {
+   const $el = node.$el;
+   const root = node.layout.root;
+@@ -1383,6 +1395,8 @@ class AutoLayout {
+         const oldNode = oldState.nodes.get(id);
+         const newNode = newState.nodes.get(id);
+         const oldNodeState = oldNode.properties;
++        // Children of an inlined element ride on the parent's text reflow
++        if (isInlinedSubtree(newNode)) continue;
+ 
+         // muteNodeTransition(newNode);
+ 
+@@ -1434,17 +1448,17 @@ class AutoLayout {
+         const animatedProps = {
+           composition: 'none',
+         };
+-        if (oldNodeState.width !== newNodeState.width) {
++        if (!isInlinedSubtree(newNode) && oldNodeState.width !== newNodeState.width) {
+           animatedProps.width = [oldNodeState.width, newNodeState.width];
+           nodeHasChanged = true;
+         }
+-        if (oldNodeState.height !== newNodeState.height) {
++        if (!isInlinedSubtree(newNode) && oldNodeState.height !== newNodeState.height) {
+           animatedProps.height = [oldNodeState.height, newNodeState.height];
+           nodeHasChanged = true;
+         }
+         // If the node has transforms we handle the translate animation in waapi otherwise translate and other transforms can be out of sync
+         // And we don't animate the position of inlined elements
+-        if (!newNode.hasTransform && !newNode.isInlined) {
++        if (!newNode.hasTransform && !newNode.isInlined && !isInlinedSubtree(newNode)) {
+           animatedProps.translate = [`${oldNodeState.x}px ${oldNodeState.y}px`, `${newNodeState.x}px ${newNodeState.y}px`];
+           nodeHasChanged = true;
+         }
